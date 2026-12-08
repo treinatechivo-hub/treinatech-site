@@ -54,7 +54,7 @@ export const About: React.FC = () => {
                 A Treinatech nasceu da percepção de que o mercado corporativo brasileiro possuía uma lacuna imensa: profissionais com excelentes ideias, mas com dificuldades técnicas para traduzi-las em dados acionáveis.
               </p>
               <p>
-                Hoje, a Treinatech trabalha em dois pilares: <span className="text-white font-bold">consultoria em dados, BI, IA e automação</span> — que constrói dashboards, modelos e sistemas de gestão para cooperativas e empresas — e <span className="text-white font-bold">capacitação corporativa</span>, que forma a equipe sobre o que foi entregue.
+                Hoje, a Treinatech trabalha em três pilares: <span className="text-white font-bold">consultoria em dados e BI</span>, com dashboards, modelos e sistemas de gestão para cooperativas e empresas; <span className="text-white font-bold">IA e automação</span> de rotinas; e <span className="text-white font-bold">capacitação corporativa</span>, que prepara a equipe para operar o que foi entregue.
               </p>
               <p>
                 Todos os nossos treinamentos são ministrados por instrutores com a prestigiosa certificação <span className="text-white font-bold">MCT (Microsoft Certified Trainer)</span>, garantindo que você receba uma instrução que segue os mais rigorosos padrões globais de qualidade e didática da Microsoft.

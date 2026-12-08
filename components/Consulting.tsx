@@ -61,9 +61,8 @@ export const Consulting: React.FC = () => {
             Construímos o artefato. Sua equipe aprende a operar.
           </h2>
           <p className="text-lg text-slate-400">
-            Dois pilares, um só parceiro: consultoria que entrega dashboards, automações e sistemas
-            de gestão — e capacitação corporativa sobre o que foi entregue, com
-            1.800+ profissionais capacitados.
+            Três pilares, um só parceiro: consultoria em dados e BI, IA e automação, e capacitação
+            corporativa sobre o que foi entregue, com 1.800+ profissionais capacitados.
           </p>
         </div>
 
