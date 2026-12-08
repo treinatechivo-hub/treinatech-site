@@ -160,11 +160,11 @@ const App: React.FC = () => {
         {/* Parceiros */}
         <ParceirosBanner />
 
-        {/* Consultoria */}
-        <Consulting />
-
         {/* Sobre */}
         <About />
+
+        {/* Consultoria */}
+        <Consulting />
 
         {/* Cursos */}
         <Courses />
