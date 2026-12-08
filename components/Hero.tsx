@@ -93,35 +93,34 @@ export const Hero: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-green-700 bg-green-100 rounded-full">
-              <span>✦</span> Líder em Treinamentos Tech no Brasil
+              <span>✦</span> Consultoria + Capacitação em Dados
             </span>
             <h1 className="text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
-              Sua carreira em dados <span className="text-green-400 italic">começa</span> aqui.
+              Dados, IA e automação para <span className="text-green-400 italic">decidir</span> melhor.
             </h1>
             <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-              Domine as ferramentas de análise de dados mais exigidas pelo mercado: <span className="font-bold text-white">Excel, Power BI e SQL</span>. Transformamos você no especialista que as empresas procuram para gerar resultados reais.
+              Consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — e capacitação corporativa em Excel, Power BI, SQL e Claude para a sua equipe operar o que foi entregue.
             </p>
             <p className="text-base text-slate-400 mb-10 leading-relaxed">
-              Números que comprovam: <span className="font-bold text-white">92% dos nossos participantes</span> relatam melhora direta na performance profissional após os treinamentos, e <span className="font-bold text-white">95% aprovam</span> o conteúdo e a metodologia aplicada.
+              Com <span className="font-bold text-white">1.800+ profissionais capacitados</span> e atuação em cooperativas agroindustriais e empresas. Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
               <a
-                href="#cursos"
+                href="#consultoria"
                 className="flex items-center justify-center px-8 py-4 bg-green-700 text-white font-bold rounded-xl hover:bg-green-800 transition-all shadow-xl hover:shadow-green-900/20 group"
               >
-                Conhecer Treinamentos
+                Conhecer a Consultoria
                 <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href="#demo"
-                onClick={(e) => { e.preventDefault(); window.location.hash = '#demo'; }}
+                href="#cursos"
                 className="flex items-center justify-center px-8 py-4 bg-white text-slate-800 font-bold rounded-xl border-2 border-slate-100 hover:border-green-200 hover:bg-green-50/50 transition-all"
               >
                 <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
                   <Play className="w-4 h-4 text-green-700 fill-current" />
                 </div>
-                Ver Demonstração
+                Ver Treinamentos
               </a>
             </div>
             
@@ -137,7 +136,7 @@ export const Hero: React.FC = () => {
                 ))}
               </div>
               <p className="text-sm text-slate-300">
-                <span className="font-bold text-white">+5.000 participantes</span> já transformaram suas carreiras
+                <span className="font-bold text-white">1.800+ profissionais</span> capacitados
               </p>
             </div>
           </div>
@@ -158,8 +157,8 @@ export const Hero: React.FC = () => {
                 <BarChart3 />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-bold uppercase">Performance</p>
-                <p className="text-lg font-bold text-slate-800">+92%</p>
+                <p className="text-xs text-slate-400 font-bold uppercase">Capacitação</p>
+                <p className="text-lg font-bold text-slate-800">1.800+</p>
               </div>
             </div>
             
@@ -169,8 +168,8 @@ export const Hero: React.FC = () => {
                 <ThumbsUp />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-bold uppercase">Satisfação</p>
-                <p className="text-sm font-bold text-slate-800">95% aprovação</p>
+                <p className="text-xs text-slate-400 font-bold uppercase">Localização</p>
+                <p className="text-sm font-bold text-slate-800">Curitiba</p>
               </div>
             </div>
           </div>

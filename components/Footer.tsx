@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-2">
             <Logo textColor="text-white" className="h-12 mb-8" />
             <p className="text-slate-400 max-w-sm mb-8 leading-relaxed">
-              Especialistas em transformar dados em conhecimento. Oferecemos treinamentos de alta qualidade para empresas e profissionais que buscam excelência.
+              Consultoria em dados, BI, IA e automação — e capacitação corporativa em Excel, Power BI, SQL e Claude.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
@@ -48,6 +48,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-lg font-bold mb-6">Links Rápidos</h4>
             <ul className="space-y-4">
               <li><button onClick={() => goToSection('#inicio')} className="text-slate-400 hover:text-green-500 transition-colors">Início</button></li>
+              <li><button onClick={() => goToSection('#consultoria')} className="text-slate-400 hover:text-green-500 transition-colors">Consultoria</button></li>
               <li><button onClick={() => goToSection('#cursos')} className="text-slate-400 hover:text-green-500 transition-colors">Treinamentos</button></li>
               <li><button onClick={() => goToSection('#sobre')} className="text-slate-400 hover:text-green-500 transition-colors">Sobre Nós</button></li>
               <li><button onClick={() => goToSection('#contato')} className="text-slate-400 hover:text-green-500 transition-colors">Contato</button></li>
@@ -55,8 +56,11 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-lg font-bold mb-6">Treinamentos</h4>
+            <h4 className="text-lg font-bold mb-6">Consultoria e Treinamentos</h4>
             <ul className="space-y-4">
+              <li><a href="/#consultoria" className="text-slate-400 hover:text-green-500 transition-colors">BI para cooperativas</a></li>
+              <li><a href="/#consultoria" className="text-slate-400 hover:text-green-500 transition-colors">Gestão financeira (DRE + app)</a></li>
+              <li><a href="/#consultoria" className="text-slate-400 hover:text-green-500 transition-colors">Automação de rotinas + IA</a></li>
               <li><a href="/#cursos" className="text-slate-400 hover:text-green-500 transition-colors">Excel (todos os níveis)</a></li>
               <li><a href="/#cursos" className="text-slate-400 hover:text-green-500 transition-colors">Power BI – Módulos 1 e 2</a></li>
               <li><a href="/#cursos" className="text-slate-400 hover:text-green-500 transition-colors">SQL para Dados</a></li>

@@ -73,7 +73,7 @@ ${msg}`
           <div>
             <h2 className="text-4xl font-bold mb-8 transition-all duration-700">Vamos dar o próximo passo?</h2>
             <p className="text-slate-400 text-lg mb-12">
-              Seja para um treinamento individual ou corporativo para sua equipe, estamos prontos para ajudar sua empresa a se tornar data-driven.
+              Seja para consultoria em dados, IA e automação ou para capacitar sua equipe, estamos prontos para ajudar sua empresa a decidir com dados.
             </p>
 
             <div className="space-y-8">
@@ -105,7 +105,7 @@ ${msg}`
 
             <div className="mt-16 p-8 bg-slate-800/50 rounded-3xl border border-slate-800">
               <p className="text-sm text-slate-400 italic">
-                "Atendemos empresas em todo o Brasil com treinamentos presenciais e remotos customizados para sua necessidade."
+                "Atendemos empresas em todo o Brasil com consultoria e treinamentos presenciais e remotos, customizados para a sua necessidade."
               </p>
             </div>
           </div>
@@ -171,12 +171,15 @@ ${msg}`
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold text-slate-700 mb-2">Treinamento de Interesse</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Interesse</label>
                     <select
                       disabled={status === 'sending'}
                       name="treinamento"
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all disabled:cursor-not-allowed"
                     >
+                      <option>Consultoria — BI para cooperativas/multiunidade</option>
+                      <option>Consultoria — Gestão financeira para construtoras/PMEs</option>
+                      <option>Consultoria — Automação de rotinas + IA</option>
                       <option>Excel Básico</option>
                       <option>Excel Intermediário</option>
                       <option>Excel Avançado</option>

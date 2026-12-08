@@ -36,9 +36,8 @@ const certifications = [
 ];
 
 const stats = [
-  { value: '+10 anos', label: 'de experiência corporativa' },
-  { value: '+5.000', label: 'profissionais capacitados' },
-  { value: '+20', label: 'grandes empresas atendidas' },
+  { value: '1.800+', label: 'profissionais capacitados' },
+  { value: 'Cooperativas', label: 'agroindustriais atendidas' },
 ];
 
 export const Instructor: React.FC = () => {
@@ -47,9 +46,9 @@ export const Instructor: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <p className="text-green-400 font-bold text-xs uppercase tracking-[0.3em] mb-3">Seu Instrutor</p>
-          <h2 className="text-4xl font-bold text-white mb-4">Quem vai te ensinar</h2>
-          <p className="text-lg text-slate-400">Formação técnica sólida. Experiência corporativa real.</p>
+          <p className="text-green-400 font-bold text-xs uppercase tracking-[0.3em] mb-3">Seu Consultor</p>
+          <h2 className="text-4xl font-bold text-white mb-4">Consultor que também capacita</h2>
+          <p className="text-lg text-slate-400">Constrói o artefato do cliente — dashboard, automação, sistema de gestão — e forma a equipe para operar.</p>
         </div>
 
         {/* Card principal */}
@@ -66,7 +65,7 @@ export const Instructor: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-2xl font-extrabold text-white mb-1">Ivo Amarante Jr.</h3>
-                <p className="text-green-400 font-bold text-sm uppercase tracking-widest">Diretor & Instrutor</p>
+                <p className="text-green-400 font-bold text-sm uppercase tracking-widest">Diretor e consultor de dados, BI e automação</p>
                 <p className="text-slate-400 text-sm mt-1">Curitiba, PR</p>
               </div>
               <a
@@ -84,15 +83,15 @@ export const Instructor: React.FC = () => {
             <div className="md:col-span-3 p-8 sm:p-10 lg:p-14 flex flex-col justify-center gap-8">
               <div className="space-y-4 text-slate-300 leading-relaxed text-[1.05rem]">
                 <p>
-                  Instrutor com mais de{' '}
-                  <strong className="text-white">10 anos de experiência</strong> em treinamentos
-                  corporativos de tecnologia e análise de dados. Fundou a Treinatech em 2012 e desde
-                  então treinou centenas de profissionais em organizações como o{' '}
+                  Consultor de dados, BI e automação e instrutor corporativo. Diretor da
+                  Treinatech, capacitou
+                  1.800+ profissionais em treinamentos para
+                  organizações como o{' '}
                   <a href="https://www.paranacooperativo.coop.br/" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-blue-300">Sistema Ocepar</a>{' '}
                   e grandes cooperativas do{' '}
                   <strong className="text-white">Sistema OCB (Sescoop)</strong> — Frísia,
                   Castrolanda, Coonagro e Agrária — além de empresas como Telefônica, Bradesco, Unimed
-                  Curitiba, BHS Corrugated, Construtora Greenwood e{' '}
+                  Curitiba, BHS Corrugated, construtoras e{' '}
                   <a href="https://www.bracell.com/" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-blue-300">Bracell</a>.
                 </p>
                 <p>
@@ -137,7 +136,7 @@ export const Instructor: React.FC = () => {
           </div>
 
           {/* Stats */}
-          <div className="border-t border-slate-700 grid grid-cols-3 divide-x divide-slate-700">
+          <div className="border-t border-slate-700 grid grid-cols-2 divide-x divide-slate-700">
             {stats.map((stat) => (
               <div key={stat.label} className="py-8 text-center">
                 <p className="text-3xl font-extrabold text-green-400 mb-1">{stat.value}</p>

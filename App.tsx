@@ -15,6 +15,7 @@ import { ArticlePage } from './components/ArticlePage';
 import { DemoPage } from './pages/DemoPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { ParceirosBanner } from './components/ParceirosBanner';
+import { Consulting } from './components/Consulting';
 import { AuthProvider } from './contexts/AuthContext';
 import { ForumPage } from './pages/ForumPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -159,13 +160,16 @@ const App: React.FC = () => {
         {/* Parceiros */}
         <ParceirosBanner />
 
+        {/* Consultoria */}
+        <Consulting />
+
         {/* Sobre */}
         <About />
 
         {/* Cursos */}
         <Courses />
 
-        {/* Instrutor */}
+        {/* Consultor */}
         <Instructor />
 
         {/* Depoimentos */}
@@ -186,7 +190,7 @@ const App: React.FC = () => {
                 Pronto para transformar dados em inteligência?
               </h2>
               <p className="text-green-100 text-xl mb-10 max-w-2xl mx-auto relative z-10">
-                Capacite sua equipe com quem entende a realidade do agronegócio e do cooperativismo.
+                Consultoria e capacitação com quem entende a realidade do agronegócio, do cooperativismo e da gestão financeira.
               </p>
               <a
                 href="#contato"

@@ -1,13 +1,12 @@
 
 import React from 'react';
-import { Award, Users, Rocket, Clock, ShieldCheck } from 'lucide-react';
+import { Award, Users, Rocket } from 'lucide-react';
 
 export const About: React.FC = () => {
   const stats = [
-    { label: 'Projetos Concluídos', value: '1,200+', icon: <Rocket /> },
-    { label: 'Instrutor MCT', value: 'Certificado', icon: <ShieldCheck /> },
-    { label: 'Horas de Aula', value: '15,000+', icon: <Clock /> },
-    { label: 'Nota Média', value: '4.9/5', icon: <Award /> },
+    { label: 'Profissionais capacitados', value: '1.800+', icon: <Users /> },
+    { label: 'Agroindustriais atendidas', value: 'Cooperativas', icon: <Rocket /> },
+    { label: 'Certificações Microsoft', value: 'PL-300 · MOS · AZ-900', icon: <Award /> },
   ];
 
   return (
@@ -26,7 +25,7 @@ export const About: React.FC = () => {
               <div className="absolute bottom-8 left-8 right-8 text-white">
                 <p className="text-sm font-bold uppercase tracking-widest text-green-400 mb-2">Nossa Essência</p>
                 <p className="text-xl font-medium leading-relaxed italic">
-                  "Capacitar profissionais não é apenas sobre software, é sobre liberdade e decisão estratégica."
+                  "Consultoria que constrói o artefato — e capacitação que deixa a equipe sabendo operar."
                 </p>
               </div>
             </div>
@@ -55,10 +54,13 @@ export const About: React.FC = () => {
                 A Treinatech nasceu da percepção de que o mercado corporativo brasileiro possuía uma lacuna imensa: profissionais com excelentes ideias, mas com dificuldades técnicas para traduzi-las em dados acionáveis.
               </p>
               <p>
+                Hoje, a Treinatech trabalha em dois pilares: <span className="text-white font-bold">consultoria em dados, BI, IA e automação</span> — que constrói dashboards, modelos e sistemas de gestão para cooperativas e empresas — e <span className="text-white font-bold">capacitação corporativa</span>, que forma a equipe sobre o que foi entregue.
+              </p>
+              <p>
                 Todos os nossos treinamentos são ministrados por instrutores com a prestigiosa certificação <span className="text-white font-bold">MCT (Microsoft Certified Trainer)</span>, garantindo que você receba uma instrução que segue os mais rigorosos padrões globais de qualidade e didática da Microsoft.
               </p>
               <p>
-                Hoje, somos referência em treinamentos in-company e capacitação individual, ajudando milhares de alunos a conquistarem promoções e empresas a reduzirem custos através da automação e análise inteligente.
+                Atuamos com cooperativas agroindustriais e empresas que precisam decidir com dados confiáveis — da modelagem e da segurança por unidade à automação de rotinas e ao fechamento financeiro.
               </p>
             </div>
             

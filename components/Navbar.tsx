@@ -84,13 +84,13 @@ export const Navbar: React.FC<NavbarProps> = ({ darkBg = false }) => {
             </a>
 
             {/* Desktop Nav */}
-            <div className="hidden md:flex items-center space-x-6">
+            <div className="hidden xl:flex items-center space-x-5 whitespace-nowrap">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className={`text-xs font-bold transition-colors uppercase tracking-widest ${linkColor}`}
+                  className={`text-xs font-bold transition-colors uppercase tracking-wide ${linkColor}`}
                 >
                   {item.label}
                 </a>
@@ -98,7 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkBg = false }) => {
               <a
                 href="#alunos"
                 onClick={(e) => handleLinkClick(e, '#alunos')}
-                className={`px-5 py-3 rounded-full text-xs font-black transition-all border-2 uppercase tracking-widest ${
+                className={`px-5 py-3 rounded-full text-xs font-black transition-all border-2 uppercase tracking-wide ${
                   darkBg && !scrolled
                     ? 'border-white text-white hover:bg-white/10'
                     : 'border-slate-300 text-slate-700 hover:border-green-600 hover:text-green-700'
@@ -109,14 +109,14 @@ export const Navbar: React.FC<NavbarProps> = ({ darkBg = false }) => {
               <a
                 href="#contato"
                 onClick={(e) => handleLinkClick(e, '#contato')}
-                className="bg-green-700 text-white px-5 py-3 rounded-full text-xs font-black hover:bg-green-800 transition-all shadow-lg hover:shadow-green-900/20 active:scale-95 uppercase tracking-widest"
+                className="bg-green-700 text-white px-5 py-3 rounded-full text-xs font-black hover:bg-green-800 transition-all shadow-lg hover:shadow-green-900/20 active:scale-95 uppercase tracking-wide"
               >
                 Fale Conosco
               </a>
             </div>
 
             {/* Mobile Menu Toggle */}
-            <div className="md:hidden">
+            <div className="xl:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className={`p-2 rounded-lg ${darkBg && !scrolled ? 'text-white bg-white/20' : 'text-slate-800 bg-slate-100'}`}
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkBg = false }) => {
 
       {/* Mobile Menu Overlay — fora do <nav> para evitar z-index stacking context */}
       {isOpen && (
-        <div className="fixed inset-0 bg-slate-900 z-[99999] md:hidden">
+        <div className="fixed inset-0 bg-slate-900 z-[99999] xl:hidden">
           <div className="flex flex-col items-center justify-center h-full space-y-6 px-6">
             <button
               onClick={() => setIsOpen(false)}

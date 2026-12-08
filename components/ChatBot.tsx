@@ -8,7 +8,7 @@ interface Message {
 }
 
 // ─── System prompt ────────────────────────────────────────────────────────────
-const SYSTEM_PROMPT = `Você é o assistente virtual da Treinatech, empresa líder em treinamentos de tecnologia e análise de dados no Brasil.
+const SYSTEM_PROMPT = `Você é o assistente virtual da Treinatech, consultoria em dados, BI, IA e automação que também oferece capacitação corporativa em Excel, Power BI, SQL e Claude, em Curitiba.
 
 IDIOMA OBRIGATÓRIO: Responda SEMPRE em português brasileiro. Nunca use caracteres de outros idiomas — zero caracteres chineses, japoneses, árabes, coreanos ou de qualquer outro sistema de escrita não latino. Use exclusivamente o alfabeto latino com acentuação portuguesa. Nunca use palavras em inglês no meio de respostas em português.
 
@@ -20,7 +20,13 @@ INFORMAÇÕES DA EMPRESA:
 - Modalidades: in-company (presencial ou remoto) e individual online
 - Atendemos todo o Brasil
 - Instrutores com certificação MCT (Microsoft Certified Trainer)
-- Nota média: 4.9/5 | +5.000 alunos formados | +15.000 horas de aula
+- 1.800+ profissionais capacitados | Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT | Atuação em cooperativas agroindustriais
+
+CONSULTORIA — a Treinatech tem três ofertas de consultoria. Se o cliente falar de consultoria, dashboards para a empresa, DRE, fechamento financeiro, automação de rotinas ou IA na empresa, apresente a oferta correspondente e convide para uma conversa pelo WhatsApp (41 99183-2100) ou pelo formulário de contato:
+1. BI PARA COOPERATIVAS E EMPRESAS MULTIUNIDADE — modelo em estrela, DAX, segurança por unidade (RLS), publicação no Power BI Service ou Report Server, camada SQL e capacitação da equipe sobre o modelo entregue. Porta de entrada: auditoria dos relatórios atuais.
+2. GESTÃO FINANCEIRA PARA CONSTRUTORAS E PMEs — planilhas vinculadas por perfil (despesas, folha, financeiro, ISS) com DRE automática e aplicativo web de análise por períodos, detalhe por obra e assistente de IA, sem trocar de ERP. Porta de entrada: diagnóstico do fechamento mensal.
+3. AUTOMAÇÃO DE ROTINAS + CAPACITAÇÃO COM IA — automação em Excel, Power Query e VBA e trilhas de capacitação com IA e avaliação. Porta de entrada: treinamento Excel + IA.
+Não invente preços nem prometa resultados; escopo e investimento são definidos após diagnóstico/auditoria.
 
 FLUXO OBRIGATÓRIO — SEMPRE siga este fluxo ao receber interesse em um treinamento:
 
@@ -108,7 +114,7 @@ async function askClaude(messages: Message[]): Promise<string> {
 const INITIAL_MESSAGE: Message = {
   role: 'assistant',
   content:
-    'Olá! Sou o assistente virtual da Treinatech. Como posso te ajudar hoje com nossos treinamentos de Excel, Power BI, SQL ou Claude IA? 😊',
+    'Olá! Sou o assistente virtual da Treinatech. Posso te ajudar com consultoria em dados, IA e automação ou com treinamentos de Excel, Power BI, SQL e Claude. O que você procura? 😊',
 };
 
 export const ChatBot: React.FC = () => {
