@@ -9,9 +9,9 @@ export const COLORS = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Sobre Nós', href: '#sobre' },
   { label: 'Consultoria', href: '#consultoria' },
   { label: 'Treinamentos', href: '#cursos' },
-  { label: 'Sobre Nós', href: '#sobre' },
   { label: 'Consultor', href: '#instrutor' },
   { label: 'Investimento', href: '#precos' },
   { label: 'Depoimentos', href: '#depoimentos' },
