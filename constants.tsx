@@ -13,8 +13,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Consultoria', href: '#consultoria' },
   { label: 'Treinamentos', href: '#cursos' },
   { label: 'Consultor', href: '#instrutor' },
-  { label: 'Investimento', href: '#precos' },
   { label: 'Depoimentos', href: '#depoimentos' },
+  { label: 'Investimento', href: '#precos' },
   { label: 'Blog', href: '#blog' },
 ];
 
