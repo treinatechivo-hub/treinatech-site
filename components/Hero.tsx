@@ -102,7 +102,7 @@ export const Hero: React.FC = () => {
               Consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — e capacitação corporativa em Excel, Power BI, SQL e Claude para a sua equipe operar o que foi entregue.
             </p>
             <p className="text-base text-slate-400 mb-10 leading-relaxed">
-              Com <span className="font-bold text-white">1.800+ profissionais capacitados</span> e atuação em cooperativas agroindustriais e empresas. Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT.
+              Com <span className="font-bold text-white">1.800+ profissionais capacitados</span> e projetos em cooperativas agroindustriais e empresas. Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
@@ -144,8 +144,8 @@ export const Hero: React.FC = () => {
           <div className="relative">
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
-                alt="Análise de Dados Treinatech"
+                src="/hero-dashboard.webp"
+                alt="Dashboard Treinatech — relatório de faturamento em Power BI"
                 className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none"></div>

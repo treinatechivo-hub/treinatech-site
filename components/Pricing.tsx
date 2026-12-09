@@ -47,7 +47,7 @@ const FAQS = [
   {
     question: 'Posso parcelar o investimento?',
     answer:
-      'Sim, aceitamos cartão de crédito em até 12× sem juros. Para planos corporativos, trabalhamos com boleto e nota fiscal.',
+      'Os valores serão divulgados na abertura das inscrições. Quando as inscrições abrirem, informaremos as formas de pagamento disponíveis.',
   },
 ];
 
@@ -59,10 +59,11 @@ const PLANS: Plan[] = [
     comingSoon: true,
     name: 'Individual',
     description: 'Para profissionais que querem evoluir em uma ferramenta específica.',
-    price: 497,
-    period: 'por curso',
+    price: null,
+    priceLabel: 'Em breve',
+    period: 'valores divulgados na abertura',
     icon: <User className="w-5 h-5" />,
-    ctaLabel: 'Começar agora',
+    ctaLabel: 'Entrar na lista de espera',
     ctaHref: '#contato',
     accentColor: 'border-slate-200',
     features: [
@@ -81,12 +82,13 @@ const PLANS: Plan[] = [
     comingSoon: true,
     name: 'Trilha Completa',
     description: 'Excel + Power BI + SQL — do zero ao especialista em dados.',
-    price: 997,
-    period: 'nos 3 cursos',
+    price: null,
+    priceLabel: 'Em breve',
+    period: 'valores divulgados na abertura',
     icon: <Zap className="w-5 h-5" />,
     badge: '⭐ Mais popular',
     featured: true,
-    ctaLabel: 'Quero a trilha completa',
+    ctaLabel: 'Entrar na lista de espera',
     ctaHref: '#contato',
     accentColor: 'border-green-500',
     features: [
@@ -315,10 +317,8 @@ export const Pricing: React.FC = () => {
 
         {/* Trust bar */}
         <div className="bg-white rounded-3xl border border-slate-100 p-8 mb-20 shadow-sm">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
+          <div className="grid md:grid-cols-2 gap-8 text-center">
             {[
-              { emoji: '🔒', label: 'Pagamento seguro', sub: 'SSL + gateways certificados' },
-              { emoji: '💳', label: 'Até 12× sem juros', sub: 'No cartão de crédito' },
               { emoji: '🏆', label: 'Certificação MCT', sub: 'Microsoft reconhecida' },
               { emoji: '💬', label: 'Suporte real', sub: 'Via WhatsApp e e-mail' },
             ].map((item, idx) => (

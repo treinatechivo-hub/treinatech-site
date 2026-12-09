@@ -37,7 +37,7 @@ const certifications = [
 
 const stats = [
   { value: '1.800+', label: 'profissionais capacitados' },
-  { value: 'Cooperativas', label: 'agroindustriais atendidas' },
+  { value: '5', label: 'cooperativas agroindustriais atendidas' },
 ];
 
 export const Instructor: React.FC = () => {
@@ -85,7 +85,7 @@ export const Instructor: React.FC = () => {
                 <p>
                   Consultor de dados, BI e automação e instrutor corporativo. Diretor da
                   Treinatech, capacitou
-                  1.800+ profissionais em treinamentos para
+                  1.800+ profissionais e entregou projetos de BI, automação e gestão financeira em
                   organizações como o{' '}
                   <a href="https://www.paranacooperativo.coop.br/" target="_blank" rel="noopener noreferrer" className="text-white underline hover:text-blue-300">Sistema Ocepar</a>{' '}
                   e grandes cooperativas do{' '}
