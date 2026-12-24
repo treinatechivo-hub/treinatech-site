@@ -5,6 +5,11 @@ import { Instagram, Linkedin, Facebook, Twitter } from 'lucide-react';
 import { LegalModal } from './LegalModal';
 
 const goToSection = (hash: string) => {
+  // Fora da home (ex.: /treinacontas), volta para ela já na seção
+  if (window.location.pathname !== '/') {
+    window.location.href = '/' + hash;
+    return;
+  }
   // Se já está na home, só rola para a seção
   if (window.location.hash === '' || !['#blog', '#alunos', '#demo'].some(p => window.location.hash.startsWith(p))) {
     window.location.hash = hash;
@@ -50,6 +55,7 @@ export const Footer: React.FC = () => {
               <li><button onClick={() => goToSection('#inicio')} className="text-slate-400 hover:text-green-500 transition-colors">Início</button></li>
               <li><button onClick={() => goToSection('#consultoria')} className="text-slate-400 hover:text-green-500 transition-colors">Consultoria</button></li>
               <li><button onClick={() => goToSection('#cursos')} className="text-slate-400 hover:text-green-500 transition-colors">Treinamentos</button></li>
+              <li><a href="/treinacontas" className="text-slate-400 hover:text-green-500 transition-colors">TreinaContas</a></li>
               <li><button onClick={() => goToSection('#sobre')} className="text-slate-400 hover:text-green-500 transition-colors">Sobre Nós</button></li>
               <li><button onClick={() => goToSection('#contato')} className="text-slate-400 hover:text-green-500 transition-colors">Contato</button></li>
             </ul>

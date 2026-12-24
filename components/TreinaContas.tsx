@@ -64,7 +64,7 @@ const SHOWCASE = [
     ],
     image: 'fluxo.webp',
     width: 1300,
-    height: 925,
+    height: 879,
     alt: 'Fluxo de caixa com o saldo previsto e um aviso de saldo negativo',
   },
 ];
@@ -118,7 +118,7 @@ const ContactButtons: React.FC<{ light?: boolean }> = ({ light = false }) => (
       href={WA_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 px-8 py-4 font-bold rounded-2xl transition-all active:scale-95 ${
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl transition-all active:scale-95 ${
         light ? 'bg-white text-green-800 hover:bg-slate-50' : 'bg-green-700 text-white hover:bg-green-800'
       }`}
     >
@@ -127,7 +127,7 @@ const ContactButtons: React.FC<{ light?: boolean }> = ({ light = false }) => (
     </a>
     <a
       href={MAIL_URL}
-      className="inline-flex items-center justify-center gap-2 px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all"
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all"
     >
       <Mail className="w-5 h-5" />
       Enviar e-mail
@@ -151,13 +151,14 @@ export const TreinaContas: React.FC = () => (
             As contas da empresa separadas das suas.
           </h1>
           <p className="text-lg text-slate-300 leading-relaxed mb-8">
-            Controle financeiro para quem tem empresa pequena e cansou de misturar tudo na planilha.
+            Controle financeiro para MEI, micro e pequenas empresas que cansaram de misturar tudo na planilha.
             Importe o extrato, veja o resultado do mês e saiba o que vem pela frente.
           </p>
           <ContactButtons />
         </div>
 
-        <div className="lg:col-span-7 relative pb-10 pr-6 sm:pr-12">
+        <div className="lg:col-span-7">
+          <div className="relative pb-10 pr-6 sm:pr-12">
           <Frame>
             <img
               src="/treinacontas/painel.webp"
@@ -176,11 +177,10 @@ export const TreinaContas: React.FC = () => (
               className="w-full h-auto block"
             />
           </div>
+          </div>
+          <p className="mt-4 text-sm text-slate-400">Telas reais do sistema, com dados fictícios.</p>
         </div>
       </div>
-      <p className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 text-sm text-slate-400 lg:text-right">
-        Telas reais do sistema, com dados fictícios.
-      </p>
     </section>
 
     {/* Duas carteiras */}
@@ -260,7 +260,7 @@ export const TreinaContas: React.FC = () => (
           <img
             src="/treinacontas/duvidas.webp"
             width={765}
-            height={741}
+            height={763}
             alt="Conversa com o assistente sobre os gastos do mês"
             loading="lazy"
             className="w-full h-auto block"

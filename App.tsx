@@ -16,11 +16,12 @@ import { DemoPage } from './pages/DemoPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { ParceirosBanner } from './components/ParceirosBanner';
 import { Consulting } from './components/Consulting';
+import { TreinaContas } from './components/TreinaContas';
 import { AuthProvider } from './contexts/AuthContext';
 import { ForumPage } from './pages/ForumPage';
 import { RegisterPage } from './pages/RegisterPage';
 
-type Page = 'home' | 'members' | 'blog' | 'article' | 'demo' | 'reset-password' | 'forum' | 'cadastro';
+type Page = 'home' | 'members' | 'blog' | 'article' | 'demo' | 'reset-password' | 'forum' | 'cadastro' | 'treinacontas';
 
 const WA_SVG = (
   <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current">
@@ -44,11 +45,14 @@ const getOobCode = () => {
   return params.get('mode') === 'resetPassword' ? params.get('oobCode') : null;
 };
 
+const isTreinaContasPath = () => window.location.pathname.replace(/\/$/, '') === '/treinacontas';
+
 const App: React.FC = () => {
   const oobCode = getOobCode();
 
   const getInitialPage = (): Page => {
     if (oobCode) return 'reset-password';
+    if (isTreinaContasPath()) return 'treinacontas';
     if (window.location.hash === '#alunos') return 'members';
     if (window.location.hash === '#blog') return 'blog';
     if (window.location.hash === '#demo') return 'demo';
@@ -62,6 +66,7 @@ const App: React.FC = () => {
 
   React.useEffect(() => {
     const handleHash = () => {
+      if (isTreinaContasPath()) return;
       const hash = window.location.hash;
       if (hash === '#alunos') setPage('members');
       else if (hash === '#blog') setPage('blog');
@@ -75,6 +80,13 @@ const App: React.FC = () => {
     };
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
+
+  // Vindo de outra página (ex.: /treinacontas) com #secao: a seção só existe depois do React montar
+  React.useEffect(() => {
+    if (page !== 'home' || !window.location.hash) return;
+    const el = document.getElementById(window.location.hash.slice(1));
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80 });
   }, []);
 
   const handleOpenArticle = (id: number) => {
@@ -131,6 +143,17 @@ const App: React.FC = () => {
         <Blog onArticleOpen={handleOpenArticle} />
         <Footer />
         <ChatBot />
+        <WhatsAppButton />
+      </div>
+    );
+  }
+
+  if (page === 'treinacontas') {
+    return (
+      <div className="min-h-screen bg-slate-900">
+        <Navbar darkBg />
+        <TreinaContas />
+        <Footer />
         <WhatsAppButton />
       </div>
     );
