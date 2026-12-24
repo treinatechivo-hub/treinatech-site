@@ -1,0 +1,121 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Quem é quem ─────────────────────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
+    }
+    // Conta do Ivo (login pelo Google). O UID não muda e não pode ser copiado.
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'zo95SFnsnJNap1GP7MdNfCREt4q1';
+    }
+    // Mesmo cálculo de emailToId() em services/firestore.ts
+    function myId() {
+      return request.auth.token.email.lower().replace('[@.]', '_');
+    }
+    // "a.b@x.com" e "a_b@x.com" geram o mesmo id: confere também o e-mail
+    function sameEmail(data) {
+      return data.get('email', '').lower() == request.auth.token.email.lower();
+    }
+    function me() {
+      return get(/databases/$(database)/documents/students/$(myId())).data;
+    }
+    // Aluno cadastrado e ativo
+    function isMember() {
+      return isAdmin()
+        || (signedIn() && me().get('active', false) == true && sameEmail(me()));
+    }
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ─── Cadastro de alunos ──────────────────────────────────────────────
+    match /students/{studentId} {
+      allow read: if isAdmin();
+      allow get: if signedIn() && studentId == myId()
+        && (resource == null || sameEmail(resource.data));
+
+      allow create: if isAdmin();
+      // Conta nova pela tela de login: entra sem nenhum treinamento
+      allow create: if signedIn() && studentId == myId()
+        && request.resource.data.keys().hasOnly(
+             ['id', 'name', 'email', 'enrolledCourses', 'active', 'createdAt', 'uid'])
+        && sameEmail(request.resource.data)
+        && request.resource.data.enrolledCourses == []
+        && request.resource.data.uid == request.auth.uid;
+
+      allow update: if isAdmin();
+      // O aluno só grava o próprio uid (feito pelo site a cada login)
+      allow update: if signedIn() && studentId == myId()
+        && sameEmail(resource.data)
+        && changed().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+
+      allow delete: if isAdmin();
+    }
+
+    // ─── Fórum ───────────────────────────────────────────────────────────
+    function ownText() {
+      return request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.likes == [];
+    }
+    // Curtir ou descurtir só em nome próprio
+    function onlyMyLike() {
+      return changed().hasOnly(['likes'])
+        && request.resource.data.likes.toSet().difference(resource.data.likes.toSet())
+             .union(resource.data.likes.toSet().difference(request.resource.data.likes.toSet()))
+             .hasOnly([request.auth.uid]);
+    }
+
+    match /forum_categories/{categoryId} {
+      allow read: if isMember();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin();
+      // Contadores que o site soma ao criar tópico ou resposta
+      allow update: if isMember()
+        && changed().hasOnly(['topicsCount', 'postsCount', 'lastPost'])
+        && request.resource.data.postsCount == resource.data.postsCount + 1
+        && (request.resource.data.topicsCount == resource.data.topicsCount + 1
+            || !changed().hasAny(['topicsCount', 'lastPost']));
+    }
+
+    match /forum_topics/{topicId} {
+      allow read: if isMember();
+      allow create: if isMember() && ownText()
+        && request.resource.data.pinned == false
+        && request.resource.data.solved == false
+        && request.resource.data.views == 0
+        && request.resource.data.repliesCount == 0
+        && (isAdmin()
+            || get(/databases/$(database)/documents/forum_categories/$(request.resource.data.categoryId))
+                 .data.name != 'Anúncios e Novidades');
+      allow update: if isAdmin();
+      allow update: if isMember()
+        && (onlyMyLike()
+            || (changed().hasOnly(['views'])
+                && request.resource.data.views == resource.data.views + 1)
+            || (changed().hasOnly(['repliesCount', 'updatedAt'])
+                && request.resource.data.repliesCount == resource.data.repliesCount + 1
+                && request.resource.data.updatedAt == request.time)
+            || (changed().hasOnly(['solved'])
+                && resource.data.authorUid == request.auth.uid));
+      allow delete: if isAdmin();
+    }
+
+    match /forum_replies/{replyId} {
+      allow read: if isMember();
+      allow create: if isMember() && ownText()
+        && request.resource.data.isSolution == false;
+      allow update: if isAdmin();
+      // Só quem abriu o tópico marca a solução
+      allow update: if isMember()
+        && (onlyMyLike()
+            || (changed().hasOnly(['isSolution'])
+                && get(/databases/$(database)/documents/forum_topics/$(resource.data.topicId))
+                     .data.authorUid == request.auth.uid));
+      allow delete: if isAdmin();
+    }
+  }
+}
