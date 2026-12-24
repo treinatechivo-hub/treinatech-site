@@ -28,59 +28,53 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // 1. Criar ou buscar usuário no Firebase Auth
+  const mail = String(email).toLowerCase().trim();
+  const id = emailToId(mail);
+  const docRef = db.collection('students').doc(id);
+  const snap = await docRef.get();
+  const data: Record<string, any> = snap.data() ?? {};
+
+  // "a.b@x.com" e "a_b@x.com" geram o mesmo id: nunca sobrescrever outra pessoa
+  if (snap.exists && String(data.email ?? '').toLowerCase() !== mail) {
+    return res.status(409).json({ error: 'Não foi possível cadastrar este e-mail. Fale com a Treinatech.' });
+  }
+
+  // 1. Criar o usuário no Firebase Auth. Conta que já existe NUNCA tem a senha trocada aqui.
   let uid: string;
   let isExisting = false;
   try {
-    const user = await auth.createUser({ email, password, displayName: name });
+    const user = await auth.createUser({ email: mail, password, displayName: name });
     uid = user.uid;
   } catch (err: any) {
-    if (err.code === 'auth/email-already-exists') {
-      // Usuário já existe — busca o uid, atualiza senha e displayName
-      const existing = await auth.getUserByEmail(email);
-      uid = existing.uid;
-      isExisting = true;
-      // Atualiza a senha para a nova fornecida no cadastro
-      await auth.updateUser(uid, { password, displayName: name });
-    } else {
+    if (err.code !== 'auth/email-already-exists') {
       console.error('Auth error:', err);
       return res.status(500).json({ error: 'Erro ao criar conta.' });
     }
+    uid = (await auth.getUserByEmail(mail)).uid;
+    isExisting = true;
   }
 
   // 2. Calcular expiração (30 dias)
   const expiresAt = new Date();
   expiresAt.setDate(expiresAt.getDate() + 30);
 
-  // 3. Criar ou atualizar registro no Firestore
-  const id = emailToId(email);
-  const docRef = db.collection('students').doc(id);
-
-  if (isExisting) {
-    // Adiciona intro-ia-claude sem sobrescrever outros cursos
-    const snap = await docRef.get();
-    const data = snap.exists ? snap.data() : {};
-    const enrolled: string[] = data?.enrolledCourses ?? [];
-    if (!enrolled.includes('intro-ia-claude')) enrolled.push('intro-ia-claude');
+  // 3. Liberar o treinamento gratuito sem mexer no que a pessoa já tem
+  const enrolled: string[] = data.enrolledCourses ?? [];
+  if (!enrolled.includes('intro-ia-claude')) {
     await docRef.set({
-      ...data,
       id,
-      enrolledCourses: enrolled,
-      courseExpiry: { ...(data?.courseExpiry ?? {}), 'intro-ia-claude': expiresAt.toISOString() },
+      name: data.name ?? name,
+      email: data.email ?? mail,
+      active: data.active ?? true,
+      createdAt: data.createdAt ?? new Date().toISOString(),
+      enrolledCourses: [...enrolled, 'intro-ia-claude'],
+      courseExpiry: { ...(data.courseExpiry ?? {}), 'intro-ia-claude': expiresAt.toISOString() },
       uid,
     }, { merge: true });
-  } else {
-    await docRef.set({
-      id,
-      name,
-      email: email.toLowerCase().trim(),
-      enrolledCourses: ['intro-ia-claude'],
-      courseExpiry: { 'intro-ia-claude': expiresAt.toISOString() },
-      active: true,
-      createdAt: new Date().toISOString(),
-      uid,
-    });
   }
+
+  const safeName = String(name).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const safeMail = mail.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
   // 4. Enviar e-mail de boas-vindas via Brevo
   const brevoApiKey = process.env.BREVO_API_KEY!;
@@ -98,12 +92,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             <h1 style="color:#ffffff;margin:0">Treinatech</h1>
           </div>
           <div style="padding:32px;background:#ffffff">
-            <h2 style="color:#1B5E20">Olá, ${name}!</h2>
+            <h2 style="color:#1B5E20">Olá, ${safeName}!</h2>
             <p>Seu acesso ao curso <strong>Introdução à IA com Foco no Claude</strong> foi criado com sucesso.</p>
             <p><strong>Seus dados de acesso:</strong></p>
             <ul>
-              <li><strong>Login (e-mail):</strong> ${email}</li>
-              <li><strong>Senha:</strong> ${password}</li>
+              <li><strong>Login (e-mail):</strong> ${safeMail}</li>
+              <li><strong>Senha:</strong> ${isExisting ? 'a que você já usa. Se não lembrar, use "Esqueci minha senha".' : 'a que você escolheu no cadastro.'}</li>
             </ul>
             <p>⚠️ Seu acesso é válido por <strong>30 dias</strong> a partir de hoje.</p>
             <a href="https://www.treinatech.com.br/#alunos"
