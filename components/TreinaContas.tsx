@@ -10,6 +10,41 @@ const WA_URL =
   encodeURIComponent('Olá! Quero conhecer o TreinaContas.');
 const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero conhecer o TreinaContas')}`;
 
+const SUBJECT = encodeURIComponent('Quero conhecer o TreinaContas');
+const MAIL_OPTIONS = [
+  { label: 'Abrir no Gmail', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${SUBJECT}` },
+  { label: 'Abrir no Outlook ou Hotmail', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${SUBJECT}` },
+  { label: 'Abrir no programa de e-mail', href: MAIL_URL },
+];
+
+const MailButton: React.FC = () => {
+  const [copied, setCopied] = React.useState(false);
+  const item = 'block w-full text-left px-5 py-3 hover:bg-slate-100';
+  return (
+    <details className="relative">
+      <summary className="cursor-pointer list-none inline-flex w-full items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all">
+        <Mail className="w-5 h-5" />
+        Enviar e-mail
+      </summary>
+      <div className="absolute left-0 top-full mt-2 z-20 w-72 max-w-[85vw] rounded-2xl bg-white text-slate-900 shadow-2xl overflow-hidden">
+        {MAIL_OPTIONS.map((o) => (
+          <a key={o.label} href={o.href} target={o.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={item}>
+            {o.label}
+          </a>
+        ))}
+        <button
+          type="button"
+          className={`${item} border-t border-slate-200`}
+          onClick={() => navigator.clipboard?.writeText(EMAIL).then(() => setCopied(true))}
+        >
+          {copied ? 'Endereço copiado' : 'Copiar o endereço'}
+          <span className="block text-sm text-slate-500">{EMAIL}</span>
+        </button>
+      </div>
+    </details>
+  );
+};
+
 const SHOWCASE = [
   {
     icon: FileUp,
@@ -18,6 +53,8 @@ const SHOWCASE = [
     items: [
       'Aceita arquivos CSV e OFX',
       'Avisa quando um lançamento já existe ou é parecido',
+      'Se o banco mudar valor, data ou descrição, você atualiza com um clique',
+      'Pagou uma conta prevista? Ela é baixada sem somar duas vezes',
       'Aprende o grupo: marque uma vez e ele repete nas próximas',
     ],
     image: 'importar.webp',
@@ -101,6 +138,10 @@ const FAQ = [
     a: 'Não. Ele recebe a sua pergunta e os totais por grupo, sem os lançamentos. Como toda IA pode errar, confira os números no Painel.',
   },
   {
+    q: 'Quantas pessoas podem usar a mesma conta?',
+    a: 'A conta vem com 2 e-mails, contando o seu, e mais 1 para o contador. Cada e-mail extra custa R$ 19 por mês, até 8 pessoas no total.',
+  },
+  {
     q: 'Como eu começo a usar?',
     a: 'O acesso é por convite. Fale com a Treinatech, conte como você controla suas contas hoje e combinamos os próximos passos.',
   },
@@ -125,13 +166,7 @@ const ContactButtons: React.FC<{ light?: boolean }> = ({ light = false }) => (
       Quero conhecer
       <ArrowRight className="w-5 h-5" />
     </a>
-    <a
-      href={MAIL_URL}
-      className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all"
-    >
-      <Mail className="w-5 h-5" />
-      Enviar e-mail
-    </a>
+    <MailButton />
   </div>
 );
 
@@ -142,9 +177,7 @@ export const TreinaContas: React.FC = () => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3 mb-6">
-            <span className="w-12 h-12 rounded-xl bg-white text-[#0b3d2e] font-extrabold text-lg flex items-center justify-center">
-              TC
-            </span>
+            <img src="/treinacontas/icone.png" width={48} height={48} alt="" className="w-12 h-12" />
             <span className="text-2xl font-extrabold">TreinaContas</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
@@ -279,6 +312,40 @@ export const TreinaContas: React.FC = () => (
             <p className="text-slate-400 leading-relaxed">{e.text}</p>
           </div>
         ))}
+      </div>
+    </section>
+
+    {/* O que está incluído */}
+    <section id="o-que-inclui" className="pb-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">O que vem na sua conta</h2>
+        <p className="text-lg text-slate-400 mb-10">Cada pessoa entra com o próprio e-mail.</p>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-[2rem] bg-slate-800 border border-green-700 p-8">
+            <h3 className="text-xl font-extrabold mb-5">Já incluído na mensalidade</h3>
+            <ul className="space-y-3">
+              {['2 e-mails, contando o seu', '1 acesso grátis para o contador, só para consulta'].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-200">
+                  <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8">
+            <h3 className="text-xl font-extrabold mb-5">Precisa de mais gente?</h3>
+            <p className="text-4xl font-extrabold text-green-400">R$ 19</p>
+            <p className="text-slate-300 mb-4">por mês, por e-mail extra</p>
+            <p className="text-slate-400">Até 8 pessoas na conta, contando o contador.</p>
+          </div>
+        </div>
+        <p className="text-slate-400 mt-6">
+          Valor da mensalidade:{' '}
+          <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="text-green-400 font-bold hover:underline">
+            consulte
+          </a>
+          .
+        </p>
       </div>
     </section>
 
