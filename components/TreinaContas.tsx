@@ -101,6 +101,10 @@ const FAQ = [
     a: 'Não. Ele recebe a sua pergunta e os totais por grupo, sem os lançamentos. Como toda IA pode errar, confira os números no Painel.',
   },
   {
+    q: 'Quantas pessoas podem usar a mesma conta?',
+    a: 'A conta vem com 2 e-mails, contando o seu, e mais 1 para o contador. Cada e-mail extra custa R$ 19 por mês, até 8 pessoas no total.',
+  },
+  {
     q: 'Como eu começo a usar?',
     a: 'O acesso é por convite. Fale com a Treinatech, conte como você controla suas contas hoje e combinamos os próximos passos.',
   },
@@ -279,6 +283,40 @@ export const TreinaContas: React.FC = () => (
             <p className="text-slate-400 leading-relaxed">{e.text}</p>
           </div>
         ))}
+      </div>
+    </section>
+
+    {/* O que está incluído */}
+    <section id="o-que-inclui" className="pb-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">O que vem na sua conta</h2>
+        <p className="text-lg text-slate-400 mb-10">Cada pessoa entra com o próprio e-mail.</p>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-[2rem] bg-slate-800 border border-green-700 p-8">
+            <h3 className="text-xl font-extrabold mb-5">Já incluído na mensalidade</h3>
+            <ul className="space-y-3">
+              {['2 e-mails, contando o seu', '1 acesso grátis para o contador, só para consulta'].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-200">
+                  <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8">
+            <h3 className="text-xl font-extrabold mb-5">Precisa de mais gente?</h3>
+            <p className="text-4xl font-extrabold text-green-400">R$ 19</p>
+            <p className="text-slate-300 mb-4">por mês, por e-mail extra</p>
+            <p className="text-slate-400">Até 8 pessoas na conta, contando o contador.</p>
+          </div>
+        </div>
+        <p className="text-slate-400 mt-6">
+          Valor da mensalidade:{' '}
+          <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="text-green-400 font-bold hover:underline">
+            consulte
+          </a>
+          .
+        </p>
       </div>
     </section>
 
