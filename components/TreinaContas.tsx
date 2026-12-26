@@ -10,6 +10,41 @@ const WA_URL =
   encodeURIComponent('Olá! Quero conhecer o TreinaContas.');
 const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero conhecer o TreinaContas')}`;
 
+const SUBJECT = encodeURIComponent('Quero conhecer o TreinaContas');
+const MAIL_OPTIONS = [
+  { label: 'Abrir no Gmail', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${SUBJECT}` },
+  { label: 'Abrir no Outlook ou Hotmail', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${SUBJECT}` },
+  { label: 'Abrir no programa de e-mail', href: MAIL_URL },
+];
+
+const MailButton: React.FC = () => {
+  const [copied, setCopied] = React.useState(false);
+  const item = 'block w-full text-left px-5 py-3 hover:bg-slate-100';
+  return (
+    <details className="relative">
+      <summary className="cursor-pointer list-none inline-flex w-full items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all">
+        <Mail className="w-5 h-5" />
+        Enviar e-mail
+      </summary>
+      <div className="absolute left-0 top-full mt-2 z-20 w-72 max-w-[85vw] rounded-2xl bg-white text-slate-900 shadow-2xl overflow-hidden">
+        {MAIL_OPTIONS.map((o) => (
+          <a key={o.label} href={o.href} target={o.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={item}>
+            {o.label}
+          </a>
+        ))}
+        <button
+          type="button"
+          className={`${item} border-t border-slate-200`}
+          onClick={() => navigator.clipboard?.writeText(EMAIL).then(() => setCopied(true))}
+        >
+          {copied ? 'Endereço copiado' : 'Copiar o endereço'}
+          <span className="block text-sm text-slate-500">{EMAIL}</span>
+        </button>
+      </div>
+    </details>
+  );
+};
+
 const SHOWCASE = [
   {
     icon: FileUp,
@@ -18,6 +53,8 @@ const SHOWCASE = [
     items: [
       'Aceita arquivos CSV e OFX',
       'Avisa quando um lançamento já existe ou é parecido',
+      'Se o banco mudar valor, data ou descrição, você atualiza com um clique',
+      'Pagou uma conta prevista? Ela é baixada sem somar duas vezes',
       'Aprende o grupo: marque uma vez e ele repete nas próximas',
     ],
     image: 'importar.webp',
@@ -129,13 +166,7 @@ const ContactButtons: React.FC<{ light?: boolean }> = ({ light = false }) => (
       Quero conhecer
       <ArrowRight className="w-5 h-5" />
     </a>
-    <a
-      href={MAIL_URL}
-      className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all"
-    >
-      <Mail className="w-5 h-5" />
-      Enviar e-mail
-    </a>
+    <MailButton />
   </div>
 );
 
@@ -146,9 +177,7 @@ export const TreinaContas: React.FC = () => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3 mb-6">
-            <span className="w-12 h-12 rounded-xl bg-white text-[#0b3d2e] font-extrabold text-lg flex items-center justify-center">
-              TC
-            </span>
+            <img src="/treinacontas/icone.png" width={48} height={48} alt="" className="w-12 h-12" />
             <span className="text-2xl font-extrabold">TreinaContas</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
