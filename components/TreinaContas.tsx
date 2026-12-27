@@ -336,6 +336,17 @@ export const TreinaContas: React.FC = () => (
             <h3 className="text-xl font-extrabold mb-5">Precisa de mais gente?</h3>
             <p className="text-4xl font-extrabold text-green-400">R$ 19</p>
             <p className="text-slate-300 mb-4">por mês, por e-mail extra</p>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              É como na academia: cada pessoa tem a própria matrícula, em vez de emprestar a carteirinha.
+            </p>
+            <ul className="space-y-3 mb-5">
+              {['Sem dividir senha', 'O Histórico mostra quem fez o quê e quando', 'Você escolhe o que cada um acessa e remove quando quiser'].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-200">
+                  <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
             <p className="text-slate-400">Até 8 pessoas na conta, contando o contador.</p>
           </div>
         </div>
