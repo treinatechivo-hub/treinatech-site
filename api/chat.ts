@@ -18,6 +18,8 @@ async function callGroq(apiKey: string, model: string, groqMessages: { role: str
       model,
       messages: groqMessages,
       max_tokens: 1000,
+      // O raciocínio conta no max_tokens: sem isto, às vezes sobra uma resposta vazia.
+      ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
     }),
   });
   const data = await response.json();
@@ -64,19 +66,25 @@ export default async function handler(
       let data: any;
 
       // Tenta os modelos em ordem; se um foi descontinuado/indisponível
-      // (model_not_found), tenta o próximo automaticamente em vez de falhar.
+      // (model_not_found) ou no limite por minuto, tenta o próximo automaticamente em vez de falhar.
       for (const model of MODEL_CANDIDATES) {
         const result = await callGroq(apiKey, model, groqMessages);
         response = result.response;
         data = result.data;
 
         if (result.response.ok) {
-          break;
+          if (data?.choices?.[0]?.message?.content?.trim()) {
+            break;
+          }
+          console.warn(`Resposta vazia (${model}), tentando próximo...`);
+          continue;
         }
 
         const code = data?.error?.code;
         const isModelIssue = code === 'model_not_found' || code === 'model_decommissioned';
-        if (!isModelIssue) {
+        // O limite por minuto do Groq é por modelo: no 429, o próximo ainda pode responder.
+        const isRateLimit = result.response.status === 429;
+        if (!isModelIssue && !isRateLimit) {
           break;
         }
         console.warn(`Modelo Groq indisponível (${model}), tentando próximo...`);
@@ -88,7 +96,12 @@ export default async function handler(
               return;
       }
 
-      const text = data.choices?.[0]?.message?.content || '';
+      const text = data.choices?.[0]?.message?.content?.trim() || '';
+      if (!text) {
+              res.writeHead(502, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ error: 'Empty response' }));
+              return;
+      }
         const result = { content: [{ type: 'text', text }] };
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
