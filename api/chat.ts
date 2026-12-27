@@ -18,6 +18,8 @@ async function callGroq(apiKey: string, model: string, groqMessages: { role: str
       model,
       messages: groqMessages,
       max_tokens: 1000,
+      // O raciocínio conta no max_tokens: sem isto, às vezes sobra uma resposta vazia.
+      ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
     }),
   });
   const data = await response.json();
@@ -71,7 +73,11 @@ export default async function handler(
         data = result.data;
 
         if (result.response.ok) {
-          break;
+          if (data?.choices?.[0]?.message?.content?.trim()) {
+            break;
+          }
+          console.warn(`Resposta vazia (${model}), tentando próximo...`);
+          continue;
         }
 
         const code = data?.error?.code;
@@ -90,7 +96,12 @@ export default async function handler(
               return;
       }
 
-      const text = data.choices?.[0]?.message?.content || '';
+      const text = data.choices?.[0]?.message?.content?.trim() || '';
+      if (!text) {
+              res.writeHead(502, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ error: 'Empty response' }));
+              return;
+      }
         const result = { content: [{ type: 'text', text }] };
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
