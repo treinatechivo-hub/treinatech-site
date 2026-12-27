@@ -64,7 +64,7 @@ export default async function handler(
       let data: any;
 
       // Tenta os modelos em ordem; se um foi descontinuado/indisponível
-      // (model_not_found), tenta o próximo automaticamente em vez de falhar.
+      // (model_not_found) ou no limite por minuto, tenta o próximo automaticamente em vez de falhar.
       for (const model of MODEL_CANDIDATES) {
         const result = await callGroq(apiKey, model, groqMessages);
         response = result.response;
@@ -76,7 +76,9 @@ export default async function handler(
 
         const code = data?.error?.code;
         const isModelIssue = code === 'model_not_found' || code === 'model_decommissioned';
-        if (!isModelIssue) {
+        // O limite por minuto do Groq é por modelo: no 429, o próximo ainda pode responder.
+        const isRateLimit = result.response.status === 429;
+        if (!isModelIssue && !isRateLimit) {
           break;
         }
         console.warn(`Modelo Groq indisponível (${model}), tentando próximo...`);
