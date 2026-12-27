@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowRight, CheckCircle2, FileUp, CalendarClock, LineChart, Smartphone,
-  MessageCircleQuestion, Lock, Mail, Wallet, Users,
+  MessageCircleQuestion, Lock, Mail, Wallet, Users, History, Search, BarChart3,
 } from 'lucide-react';
 
 const EMAIL = 'contato@treinatech.com.br';
@@ -122,6 +122,21 @@ const EXTRAS = [
     title: 'No celular e no computador',
     text: 'Funciona no navegador e pode virar um ícone no celular. Dá para lançar um gasto mesmo sem internet.',
   },
+  {
+    icon: History,
+    title: 'Você sabe quem mexeu',
+    text: 'O Histórico mostra quem fez o quê e quando, com o antes e o depois.',
+  },
+  {
+    icon: Search,
+    title: 'Ache rápido e desfaça',
+    text: 'Busque um lançamento em todos os meses. Apagou sem querer? Toque em Desfazer logo em seguida.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Relatório avançado (opcional)',
+    text: 'Resultado, gastos e o caixa dos próximos 90 dias com simulador, em um só relatório. Consulte.',
+  },
 ];
 
 const FAQ = [
@@ -238,6 +253,9 @@ export const TreinaContas: React.FC = () => (
             </p>
           </div>
         </div>
+        <p className="mt-8 text-lg text-slate-300 max-w-3xl">
+          Quer ver tudo junto? Na visão Todas, a retirada marcada como transferência não conta duas vezes como receita.
+        </p>
       </div>
     </section>
 
@@ -304,7 +322,7 @@ export const TreinaContas: React.FC = () => (
 
     {/* Outros pontos */}
     <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10" id="mais-recursos">
         {EXTRAS.map((e) => (
           <div key={e.title}>
             <e.icon className="w-8 h-8 text-green-400 mb-4" />

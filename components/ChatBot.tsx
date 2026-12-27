@@ -48,6 +48,9 @@ FATOS DO TREINACONTAS (use só o que ajudar na pergunta feita, nunca liste tudo)
 - Contas fixas e parcelas, com o que vence nos próximos 30 dias. Metas de gasto e previsão de caixa dos próximos 3 meses
 - O contador pode ser convidado só para consultar a parte da empresa: não vê a pessoal e não altera nada. O sistema não substitui o contador
 - Funciona no navegador do computador e do celular, pode virar ícone no celular e aceita lançar gasto sem internet
+- Histórico mostra quem fez o quê e quando. Busca lançamentos em todos os meses e desfaz uma exclusão logo em seguida
+- Visão Todas junta empresa e pessoal sem contar duas vezes como receita a retirada marcada como transferência
+- Relatório avançado: adicional opcional, com resultado, gastos e caixa dos próximos 90 dias com simulador. O valor é sob consulta
 - Assistente de IA: compara totais por tipo de gasto e por mês, por exemplo quanto o combustível representa, em %, do faturamento. Não analisa uma loja ou compra específica nem cruza empresa com pessoal. Pode errar, então vale conferir no Painel
 - Acesso somente por convite: não há cadastro aberto. Para conhecer, WhatsApp 41 99183-2100 ou contato@treinatech.com.br
 - Mensalidade: se perguntarem o preço, responda só: "A mensalidade é sob consulta. Chame a gente no WhatsApp 41 99183-2100 que a equipe explica tudo, sem compromisso. 😊" Não informe valor, não diga que é grátis nem do que o preço depende
