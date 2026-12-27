@@ -345,7 +345,7 @@ export const ChatBot: React.FC = () => {
           </div>
           {/* Powered by */}
           <p className="text-center mt-2.5 text-[9px] font-bold uppercase tracking-widest text-slate-300 select-none">
-            Powered by Claude AI
+            Assistente com IA
           </p>
         </form>
       </div>
