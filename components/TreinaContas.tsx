@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowRight, CheckCircle2, FileUp, CalendarClock, LineChart, Smartphone,
-  MessageCircleQuestion, Lock, Mail, Wallet, Users,
+  MessageCircleQuestion, Lock, Mail, Wallet, Users, History, Search,
 } from 'lucide-react';
 
 const EMAIL = 'contato@treinatech.com.br';
@@ -122,6 +122,16 @@ const EXTRAS = [
     title: 'No celular e no computador',
     text: 'Funciona no navegador e pode virar um ícone no celular. Dá para lançar um gasto mesmo sem internet.',
   },
+  {
+    icon: History,
+    title: 'Você sabe quem mexeu',
+    text: 'O Histórico mostra quem fez o quê e quando, com o antes e o depois.',
+  },
+  {
+    icon: Search,
+    title: 'Ache rápido e desfaça',
+    text: 'Busque um lançamento em todos os meses. Apagou sem querer? Toque em Desfazer logo em seguida.',
+  },
 ];
 
 const FAQ = [
@@ -139,7 +149,7 @@ const FAQ = [
   },
   {
     q: 'Quantas pessoas podem usar a mesma conta?',
-    a: 'A conta vem com 2 e-mails, contando o seu, e mais 1 para o contador. Cada e-mail extra custa R$ 19 por mês, até 8 pessoas no total.',
+    a: 'A conta vem com 2 e-mails, contando o seu, e mais 1 para o contador. Dá para incluir e-mails extras, até 8 pessoas no total. Consulte o valor.',
   },
   {
     q: 'Como eu começo a usar?',
@@ -238,6 +248,9 @@ export const TreinaContas: React.FC = () => (
             </p>
           </div>
         </div>
+        <p className="mt-8 text-lg text-slate-300 max-w-3xl">
+          Quer ver tudo junto? Na visão Todas, a retirada marcada como transferência não conta duas vezes como receita.
+        </p>
       </div>
     </section>
 
@@ -304,7 +317,7 @@ export const TreinaContas: React.FC = () => (
 
     {/* Outros pontos */}
     <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10" id="mais-recursos">
         {EXTRAS.map((e) => (
           <div key={e.title}>
             <e.icon className="w-8 h-8 text-green-400 mb-4" />
@@ -324,7 +337,7 @@ export const TreinaContas: React.FC = () => (
           <div className="rounded-[2rem] bg-slate-800 border border-green-700 p-8">
             <h3 className="text-xl font-extrabold mb-5">Já incluído na mensalidade</h3>
             <ul className="space-y-3">
-              {['2 e-mails, contando o seu', '1 acesso grátis para o contador, só para consulta'].map((item) => (
+              {['2 e-mails, contando o seu', '1 acesso grátis para o contador, só para consulta', 'Lançamentos do ano atual e dos 2 anteriores'].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-slate-200">
                   <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
                   <span>{item}</span>
@@ -334,13 +347,36 @@ export const TreinaContas: React.FC = () => (
           </div>
           <div className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8">
             <h3 className="text-xl font-extrabold mb-5">Precisa de mais gente?</h3>
-            <p className="text-4xl font-extrabold text-green-400">R$ 19</p>
-            <p className="text-slate-300 mb-4">por mês, por e-mail extra</p>
+            <p className="text-2xl font-extrabold text-green-400 mb-4">E-mails extras</p>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              É como na academia: cada pessoa tem a própria matrícula, em vez de emprestar a carteirinha.
+            </p>
+            <ul className="space-y-3 mb-5">
+              {['Sem dividir senha', 'O Histórico mostra quem fez o quê e quando', 'Você escolhe o que cada um acessa e remove quando quiser'].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-200">
+                  <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
             <p className="text-slate-400">Até 8 pessoas na conta, contando o contador.</p>
           </div>
         </div>
+        <div className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8 mt-6">
+          <h3 className="text-xl font-extrabold mb-5">Outros extras opcionais</h3>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <p className="font-bold mb-2">Mais anos de lançamentos</p>
+              <p className="text-slate-400">Veja até 5 anos anteriores ao atual, em vez de 2.</p>
+            </div>
+            <div>
+              <p className="font-bold mb-2">Relatório avançado</p>
+              <p className="text-slate-400">Resultado, gastos e o caixa dos próximos 90 dias com simulador, em um só relatório.</p>
+            </div>
+          </div>
+        </div>
         <p className="text-slate-400 mt-6">
-          Valor da mensalidade:{' '}
+          Valor da mensalidade e dos extras:{' '}
           <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="text-green-400 font-bold hover:underline">
             consulte
           </a>
