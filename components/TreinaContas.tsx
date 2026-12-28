@@ -12,7 +12,7 @@ const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero conhecer o
 
 const APP_URL = 'https://contas.treinatech.com.br';
 const INSTALL = [
-  { title: 'Android', steps: ['Abra o link no Chrome.', 'Toque no menu, os três pontinhos.', 'Toque em “Instalar app” ou “Adicionar à tela inicial” e confirme.'] },
+  { title: 'Android', steps: ['Toque em “Entrar no TreinaContas”.', 'No cartão “TreinaContas na tela inicial”, toque em “Instalar”.', 'Confirme. Pronto, o ícone fica na tela inicial.'] },
   { title: 'iPhone', steps: ['Abra o link no Safari.', 'Toque em Compartilhar, o quadrado com a seta para cima.', 'Toque em “Adicionar à Tela de Início” e em “Adicionar”.'] },
 ];
 
@@ -413,8 +413,16 @@ export const TreinaContas: React.FC = () => (
         </a>
         <p className="mt-3 text-slate-400">contas.treinatech.com.br</p>
         <p className="mt-10 mb-6 text-slate-400 max-w-3xl">
-          Para ter o app no celular não precisa de loja. É como criar um atalho: o ícone fica na tela inicial.
+          Para ter o app no celular não precisa de loja. É como criar um atalho: ao abrir o sistema no celular, ele mesmo oferece a instalação.
         </p>
+        <img
+          src="/treinacontas/instalar.webp"
+          width={1035}
+          height={381}
+          alt="Cartão TreinaContas na tela inicial, com o botão Instalar"
+          loading="lazy"
+          className="w-full max-w-md h-auto mb-8 rounded-2xl"
+        />
         <div className="grid md:grid-cols-2 gap-6">
           {INSTALL.map((p) => (
             <div key={p.title} className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8">
@@ -425,6 +433,9 @@ export const TreinaContas: React.FC = () => (
             </div>
           ))}
         </div>
+        <p className="mt-6 text-slate-400">
+          O cartão não apareceu? No Android, toque nos três riscos ou pontinhos do navegador e em “Instalar app” ou “Adicionar à tela inicial”.
+        </p>
       </div>
     </section>
 
