@@ -10,6 +10,12 @@ const WA_URL =
   encodeURIComponent('Olá! Quero conhecer o TreinaContas.');
 const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero conhecer o TreinaContas')}`;
 
+const APP_URL = 'https://contas.treinatech.com.br';
+const INSTALL = [
+  { title: 'Android', steps: ['Abra o link no Chrome.', 'Toque no menu, os três pontinhos.', 'Toque em “Instalar app” ou “Adicionar à tela inicial” e confirme.'] },
+  { title: 'iPhone', steps: ['Abra o link no Safari.', 'Toque em Compartilhar, o quadrado com a seta para cima.', 'Toque em “Adicionar à Tela de Início” e em “Adicionar”.'] },
+];
+
 const SUBJECT = encodeURIComponent('Quero conhecer o TreinaContas');
 const MAIL_OPTIONS = [
   { label: 'Abrir no Gmail', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${SUBJECT}` },
@@ -153,7 +159,7 @@ const FAQ = [
   },
   {
     q: 'Como eu começo a usar?',
-    a: 'O acesso é por convite. Fale com a Treinatech, conte como você controla suas contas hoje e combinamos os próximos passos.',
+    a: 'No momento o acesso é só para convidados, em um período de testes com ajustes de 30 dias. Fale com a Treinatech e conte como você controla suas contas hoje.',
   },
 ];
 
@@ -198,6 +204,10 @@ export const TreinaContas: React.FC = () => (
             Importe o extrato, veja o resultado do mês e saiba o que vem pela frente.
           </p>
           <ContactButtons />
+          <p className="mt-5 text-slate-400">
+            Já foi convidado?{' '}
+            <a href="#acesso" className="text-green-400 font-bold hover:underline">Acesse e instale no celular</a>
+          </p>
         </div>
 
         <div className="lg:col-span-7">
@@ -382,6 +392,39 @@ export const TreinaContas: React.FC = () => (
           </a>
           .
         </p>
+      </div>
+    </section>
+
+    {/* Acesso e instalação */}
+    <section id="acesso" className="pb-24 scroll-mt-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Acesse no computador e no celular</h2>
+        <p className="text-lg text-slate-300 mb-6 max-w-3xl">
+          No momento o acesso é só para convidados, em um período de testes com ajustes de 30 dias.
+        </p>
+        <a
+          href={APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-8 py-4 font-bold rounded-2xl bg-green-700 hover:bg-green-800 transition-all"
+        >
+          Entrar no TreinaContas
+          <ArrowRight className="w-5 h-5" />
+        </a>
+        <p className="mt-3 text-slate-400">contas.treinatech.com.br</p>
+        <p className="mt-10 mb-6 text-slate-400 max-w-3xl">
+          Para ter o app no celular não precisa de loja. É como criar um atalho: o ícone fica na tela inicial.
+        </p>
+        <div className="grid md:grid-cols-2 gap-6">
+          {INSTALL.map((p) => (
+            <div key={p.title} className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8">
+              <h3 className="text-xl font-extrabold mb-4">{p.title}</h3>
+              <ol className="list-decimal pl-5 space-y-3 text-slate-200">
+                {p.steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
