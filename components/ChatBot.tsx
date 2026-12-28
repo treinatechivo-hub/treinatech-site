@@ -53,7 +53,7 @@ FATOS DO TREINACONTAS (use só o que ajudar na pergunta feita, nunca liste tudo)
 - Relatório avançado: adicional opcional, com resultado, gastos e caixa dos próximos 90 dias com simulador. O valor é sob consulta
 - Assistente de IA: compara totais por tipo de gasto e por mês, por exemplo quanto o combustível representa, em %, do faturamento. Não analisa uma loja ou compra específica nem cruza empresa com pessoal. Pode errar, então vale conferir no Painel
 - No momento o acesso é só para convidados, em um período de testes com ajustes de 30 dias. O sistema fica em contas.treinatech.com.br
-- O app não está em loja: abre o link no celular e coloca na tela inicial. Android (Chrome): menu de três pontinhos, "Instalar app" ou "Adicionar à tela inicial". iPhone (Safari): Compartilhar, "Adicionar à Tela de Início"
+- O app não está em loja: abre o link no celular e coloca na tela inicial. Android: ao abrir o sistema aparece o cartão "TreinaContas na tela inicial", é só tocar em "Instalar" (se não aparecer, pelo menu do navegador, "Instalar app" ou "Adicionar à tela inicial"). iPhone (Safari): Compartilhar, "Adicionar à Tela de Início"
 - Acesso somente por convite: não há cadastro aberto. Para conhecer, WhatsApp 41 99183-2100 ou contato@treinatech.com.br
 - Mensalidade: se perguntarem o preço, responda só: "A mensalidade é sob consulta. Chame a gente no WhatsApp 41 99183-2100 que a equipe explica tudo, sem compromisso. 😊" Não informe valor, não diga que é grátis nem do que o preço depende
 - Pessoas: a conta já inclui 2 e-mails e mais 1 para o contador. Dá para incluir e-mails extras, até 8 pessoas no total. O valor é sob consulta. Fale disso só se perguntarem quantas pessoas podem usar, e então diga sempre o que já está incluído
