@@ -1,14 +1,14 @@
 import React from 'react';
 import {
   ArrowRight, CheckCircle2, FileUp, CalendarClock, LineChart, Smartphone,
-  MessageCircleQuestion, Lock, Mail, Wallet, Users, History, Search,
+  MessageCircleQuestion, Lock, Mail, Wallet, Users, History, GitCompare, HelpCircle, Download,
 } from 'lucide-react';
 
 const EMAIL = 'contato@treinatech.com.br';
 const WA_URL =
   'https://wa.me/5541991832100?text=' +
   encodeURIComponent('Olá! Quero conhecer o TreinaContas.');
-const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero conhecer o TreinaContas')}`;
+const MAIL_URL = `mailto:${EMAIL}?subject=${encodeURIComponent('Quero uma demonstração do TreinaContas')}`;
 
 const APP_URL = 'https://contas.treinatech.com.br';
 const INSTALL = [
@@ -16,21 +16,21 @@ const INSTALL = [
   { title: 'iPhone', steps: ['Abra o link no Safari.', 'Toque em Compartilhar, o quadrado com a seta para cima.', 'Toque em “Adicionar à Tela de Início” e em “Adicionar”.'] },
 ];
 
-const SUBJECT = encodeURIComponent('Quero conhecer o TreinaContas');
+const SUBJECT = encodeURIComponent('Quero uma demonstração do TreinaContas');
 const MAIL_OPTIONS = [
   { label: 'Abrir no Gmail', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${SUBJECT}` },
   { label: 'Abrir no Outlook ou Hotmail', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${EMAIL}&subject=${SUBJECT}` },
   { label: 'Abrir no programa de e-mail', href: MAIL_URL },
 ];
 
-const MailButton: React.FC = () => {
+const MailButton: React.FC<{ solid?: string }> = ({ solid }) => {
   const [copied, setCopied] = React.useState(false);
   const item = 'block w-full text-left px-5 py-3 hover:bg-slate-100';
   return (
     <details className="relative">
-      <summary className="cursor-pointer list-none inline-flex w-full items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all">
+      <summary className={`cursor-pointer list-none inline-flex w-full items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl transition-all ${solid}`}>
         <Mail className="w-5 h-5" />
-        Enviar e-mail
+        Quero uma demonstração
       </summary>
       <div className="absolute left-0 top-full mt-2 z-20 w-72 max-w-[85vw] rounded-2xl bg-white text-slate-900 shadow-2xl overflow-hidden">
         {MAIL_OPTIONS.map((o) => (
@@ -51,93 +51,39 @@ const MailButton: React.FC = () => {
   );
 };
 
-const SHOWCASE = [
-  {
-    icon: FileUp,
-    title: 'Importe o extrato e a fatura',
-    text: 'Baixe o arquivo no site do banco e envie para o TreinaContas. Você confere tudo antes de gravar.',
-    items: [
-      'Aceita arquivos CSV e OFX',
-      'Avisa quando um lançamento já existe ou é parecido',
-      'Se o banco mudar valor, data ou descrição, você atualiza com um clique',
-      'Pagou uma conta prevista? Ela é baixada sem somar duas vezes',
-      'Aprende o grupo: marque uma vez e ele repete nas próximas',
-    ],
-    image: 'importar.webp',
-    width: 1300,
-    height: 1092,
-    alt: 'Prévia da importação de um extrato, com o grupo sugerido para cada linha',
-  },
-  {
-    icon: LineChart,
-    title: 'Veja o resultado da empresa',
-    text: 'A DRE gerencial se monta sozinha a partir dos lançamentos, com o mês e o acumulado do ano.',
-    items: [
-      'Receita, impostos, custos, despesas e resultado',
-      'Clique em um número do Painel para ver de onde ele veio',
-      'Compare um mês com o outro',
-    ],
-    image: 'dre.webp',
-    width: 1300,
-    height: 844,
-    alt: 'DRE gerencial com receita, impostos, custos, despesas e resultado',
-  },
-  {
-    icon: CalendarClock,
-    title: 'Saiba o que vence antes de vencer',
-    text: 'Cadastre as contas fixas e as parcelas uma vez. Elas entram sozinhas todo mês como previstas.',
-    items: [
-      'Lista do que venceu e do que vence nos próximos 30 dias',
-      'Pagou? É só marcar',
-      'Aviso quando a conta vem mais cara que no mês anterior',
-    ],
-    image: 'recorrentes.webp',
-    width: 1300,
-    height: 667,
-    alt: 'Lista de próximos vencimentos com o botão Paguei',
-  },
-  {
-    icon: Wallet,
-    title: 'Enxergue o caixa dos próximos meses',
-    text: 'O fluxo de caixa usa o saldo de hoje e o que já está previsto para mostrar os próximos 3 meses.',
-    items: [
-      'Mostra a data em que o saldo pode ficar negativo',
-      'Metas de gasto e de receita por grupo',
-      'Aviso quando um grupo chega perto do limite',
-    ],
-    image: 'fluxo.webp',
-    width: 1300,
-    height: 879,
-    alt: 'Fluxo de caixa com o saldo previsto e um aviso de saldo negativo',
-  },
+const PROBLEMS = [
+  'Dinheiro da empresa misturado com o pessoal, sem saber o que é de quem.',
+  'Extrato do banco parado, sem classificação, e o contador cobrando.',
+  'Mês que fecha no escuro: sem saber para onde foi o dinheiro.',
 ];
 
-const EXTRAS = [
-  {
-    icon: Users,
-    title: 'Seu contador só consulta',
-    text: 'Convide o contador por e-mail. Ele vê a carteira Empresa e não altera nada. A Pessoal continua só sua.',
-  },
-  {
-    icon: Lock,
-    title: 'Mês fechado não muda',
-    text: 'Conferiu, fechou. Só o dono reabre, e o motivo fica registrado no Histórico.',
-  },
-  {
-    icon: Smartphone,
-    title: 'No celular e no computador',
-    text: 'Funciona no navegador e pode virar um ícone no celular. Dá para lançar um gasto mesmo sem internet.',
-  },
-  {
-    icon: History,
-    title: 'Você sabe quem mexeu',
-    text: 'O Histórico mostra quem fez o quê e quando, com o antes e o depois.',
-  },
-  {
-    icon: Search,
-    title: 'Ache rápido e desfaça',
-    text: 'Busque um lançamento em todos os meses. Apagou sem querer? Toque em Desfazer logo em seguida.',
-  },
+const STEPS = [
+  { title: 'Importe o extrato', text: 'Envie o extrato da conta ou a fatura do cartão (OFX ou CSV). Reimportar o mesmo arquivo é seguro: o sistema marca os repetidos.' },
+  { title: 'Classifique com ajuda', text: 'O sistema sugere o grupo, mostra só os principais no começo e avisa se algo ficar fora do Painel.' },
+  { title: 'Acompanhe no Painel', text: 'Receitas, despesas, resultado, para onde foi o dinheiro, DRE e comparação com o mês anterior.' },
+];
+
+const RESOURCES = [
+  { icon: Wallet, title: 'Duas carteiras separadas', text: 'Empresa e Pessoal na mesma conta, sem misturar. Cada pessoa vê só o que você liberar.' },
+  { icon: Users, title: 'Contador fora da sua vida pessoal', text: 'Por padrão, ele consulta só a carteira Empresa. A Pessoal só aparece se você liberar.' },
+  { icon: Download, title: 'Exportação para o contador', text: 'O mês em Excel, CSV ou PDF, com os lançamentos e o resumo por grupo.' },
+  { icon: MessageCircleQuestion, title: 'IA dentro do sistema', text: 'Pergunte “em que gastei mais este mês?”. Para o dono e o administrador, com limite de perguntas por dia.' },
+  { icon: Lock, title: 'Mês fechado com foto', text: 'Os totais ficam guardados e ninguém altera o mês. Só o dono reabre, informando o motivo.' },
+  { icon: History, title: 'Histórico completo', text: 'Quem fez, quando, antes e depois. Ninguém edita nem apaga os registros.' },
+  { icon: CalendarClock, title: 'Recorrentes e metas', text: 'Contas fixas com aviso de vencimento, limite por grupo e fluxo de caixa projetado.' },
+  { icon: HelpCircle, title: 'Ajuda que ensina', text: 'Perguntas frequentes com busca, “o que cada caixa pede” e explicação menu por menu.' },
+  { icon: Smartphone, title: 'No celular', text: 'Instale como aplicativo. Dá para lançar um gasto mesmo sem internet.' },
+];
+
+const SHOWCASE = [
+  { icon: FileUp, title: 'Importar', text: 'Você confere tudo antes de gravar.', image: 'importar.webp', width: 1300, height: 1092, alt: 'Prévia da importação de um extrato, com o grupo sugerido para cada linha' },
+  { icon: LineChart, title: 'DRE gerencial', text: 'Receita, impostos, custos, despesas e resultado, no mês e no ano.', image: 'dre.webp', width: 1300, height: 844, alt: 'DRE gerencial com receita, impostos, custos, despesas e resultado' },
+  { icon: GitCompare, title: 'Comparativo', text: 'Veja quais gastos mais mudaram de um mês para o outro.', image: 'comparativo.webp', width: 1300, height: 1059, alt: 'Comparativo mês a mês, por grupo' },
+  { icon: Lock, title: 'Fechar mês', text: 'Conferiu, fechou. A foto dos totais fica guardada.', image: 'fechar.webp', width: 1300, height: 433, alt: 'Mês fechado, com a conferência e a foto dos totais' },
+  { icon: History, title: 'Histórico', text: 'Cada mudança fica registrada com o nome de quem fez.', image: 'historico.webp', width: 1300, height: 771, alt: 'Histórico com quem fez cada mudança e quando' },
+  { icon: CalendarClock, title: 'Recorrentes', text: 'Saiba o que vence antes de vencer. Pagou? É só marcar.', image: 'recorrentes.webp', width: 1300, height: 667, alt: 'Lista de próximos vencimentos com o botão Paguei' },
+  { icon: Wallet, title: 'Fluxo de caixa', text: 'Os próximos 3 meses, com a data em que o saldo pode ficar negativo.', image: 'fluxo.webp', width: 1300, height: 879, alt: 'Fluxo de caixa com o saldo previsto e um aviso de saldo negativo' },
+  { icon: HelpCircle, title: 'Ajuda', text: 'Digite a dúvida e veja a resposta, com o atalho para a tela certa.', image: 'ajuda.webp', width: 1300, height: 675, alt: 'Perguntas frequentes com busca' },
 ];
 
 const FAQ = [
@@ -170,19 +116,17 @@ const Frame: React.FC<{ children: React.ReactNode; className?: string }> = ({ ch
 );
 
 const ContactButtons: React.FC<{ light?: boolean }> = ({ light = false }) => (
-  <div className="flex flex-col sm:flex-row gap-4">
+  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+    <MailButton solid={light ? 'bg-white text-green-800 hover:bg-slate-50' : 'bg-green-700 text-white hover:bg-green-800'} />
     <a
       href={WA_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl transition-all active:scale-95 ${
-        light ? 'bg-white text-green-800 hover:bg-slate-50' : 'bg-green-700 text-white hover:bg-green-800'
-      }`}
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-8 py-4 font-bold rounded-2xl border-2 border-white/40 text-white hover:border-white transition-all active:scale-95"
     >
-      Quero conhecer
+      Falar no WhatsApp
       <ArrowRight className="w-5 h-5" />
     </a>
-    <MailButton />
   </div>
 );
 
@@ -196,12 +140,13 @@ export const TreinaContas: React.FC = () => (
             <img src="/treinacontas/icone.png" width={48} height={48} alt="" className="w-12 h-12" />
             <span className="text-2xl font-extrabold">TreinaContas</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
-            As contas da empresa separadas das suas.
+          <h1 className="text-3xl md:text-4xl font-extrabold leading-tight mb-6">
+            Seus ganhos e gastos sob controle, sem misturar empresa e vida pessoal
           </h1>
           <p className="text-lg text-slate-300 leading-relaxed mb-8">
-            Controle financeiro para MEI, micro e pequenas empresas que cansaram de misturar tudo na planilha.
-            Importe o extrato, veja o resultado do mês e saiba o que vem pela frente.
+            O sistema da Treinatech para o gestor que tem dificuldade de acompanhar os detalhes do dinheiro:
+            importe o extrato, classifique com ajuda e veja receitas, despesas e resultado num painel claro,
+            com DRE, comparativo mês a mês e IA dentro do sistema.
           </p>
           <ContactButtons />
           <p className="mt-5 text-slate-400">
@@ -236,6 +181,34 @@ export const TreinaContas: React.FC = () => (
       </div>
     </section>
 
+    {/* Problema */}
+    <section className="pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8">O problema que ele resolve</h2>
+        <ul className="grid md:grid-cols-3 gap-6">
+          {PROBLEMS.map((p) => (
+            <li key={p} className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8 text-lg text-slate-200 leading-relaxed">{p}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {/* Como funciona */}
+    <section id="como-funciona" className="pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8">Como funciona em 3 passos</h2>
+        <ol className="grid md:grid-cols-3 gap-10">
+          {STEPS.map((p, i) => (
+            <li key={p.title}>
+              <span className="w-12 h-12 rounded-2xl bg-green-700 flex items-center justify-center text-xl font-extrabold mb-4">{i + 1}</span>
+              <h3 className="text-xl font-extrabold mb-2">{p.title}</h3>
+              <p className="text-slate-400 leading-relaxed">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
     {/* Duas carteiras */}
     <section className="py-20 bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -254,7 +227,7 @@ export const TreinaContas: React.FC = () => (
           <div className="rounded-[2rem] bg-slate-800 border border-slate-700 p-8 md:p-10">
             <h3 className="text-2xl font-extrabold mb-3">Pessoal</h3>
             <p className="text-slate-300 leading-relaxed">
-              Casa, mercado, cartão e assinaturas. O contador não tem acesso a esta carteira.
+              Casa, mercado, cartão e assinaturas. O contador só vê esta carteira se você liberar.
             </p>
           </div>
         </div>
@@ -264,43 +237,48 @@ export const TreinaContas: React.FC = () => (
       </div>
     </section>
 
-    {/* Recursos com a tela de cada um */}
-    <section className="py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-        {SHOWCASE.map((s, i) => (
-          <article key={s.title} className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className={`lg:col-span-5 ${i % 2 ? 'lg:order-2' : ''}`}>
-              <div className="w-14 h-14 bg-green-700/20 rounded-2xl flex items-center justify-center text-green-400 mb-6">
-                <s.icon className="w-7 h-7" />
-              </div>
-              <h2 className="text-3xl font-bold mb-4">{s.title}</h2>
-              <p className="text-lg text-slate-400 leading-relaxed mb-6">{s.text}</p>
-              <ul className="space-y-3">
-                {s.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-slate-200">
-                    <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+    {/* Recursos */}
+    <section id="recursos" className="py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-10">Recursos</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {RESOURCES.map((r) => (
+            <div key={r.title}>
+              <r.icon className="w-8 h-8 text-green-400 mb-4" />
+              <h3 className="text-xl font-extrabold mb-2">{r.title}</h3>
+              <p className="text-slate-400 leading-relaxed">{r.text}</p>
             </div>
-            <Frame className={`lg:col-span-7 ${i % 2 ? 'lg:order-1' : ''}`}>
-              <img
-                src={`/treinacontas/${s.image}`}
-                width={s.width}
-                height={s.height}
-                alt={s.alt}
-                loading="lazy"
-                className="w-full h-auto block"
-              />
-            </Frame>
-          </article>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
 
-    {/* Dúvidas com IA */}
-    <section className="py-24 bg-slate-950">
+    {/* Telas */}
+    <section id="telas" className="py-24 bg-slate-950">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-3">Veja por dentro</h2>
+        <p className="text-lg text-slate-400 mb-12">Telas reais do sistema, com dados fictícios.</p>
+        <div className="space-y-20">
+          {SHOWCASE.map((s, i) => (
+            <article key={s.title} className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+              <div className={`lg:col-span-4 ${i % 2 ? 'lg:order-2' : ''}`}>
+                <div className="w-14 h-14 bg-green-700/20 rounded-2xl flex items-center justify-center text-green-400 mb-5">
+                  <s.icon className="w-7 h-7" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3">{s.title}</h3>
+                <p className="text-lg text-slate-400 leading-relaxed">{s.text}</p>
+              </div>
+              <Frame className={`lg:col-span-8 ${i % 2 ? 'lg:order-1' : ''}`}>
+                <img src={`/treinacontas/${s.image}`} width={s.width} height={s.height} alt={s.alt} loading="lazy" className="w-full h-auto block" />
+              </Frame>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* IA */}
+    <section className="py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <div className="w-14 h-14 bg-green-700/20 rounded-2xl flex items-center justify-center text-green-400 mb-6">
@@ -310,6 +288,7 @@ export const TreinaContas: React.FC = () => (
           <p className="text-lg text-slate-400 leading-relaxed">
             “Em que gastei mais este mês?” “Como importo o extrato?” O assistente de IA responde
             com os totais da carteira que você escolher e com o passo a passo do sistema.
+            É para o dono e o administrador da conta, com limite de perguntas por dia.
           </p>
         </div>
         <Frame className="max-w-lg w-full lg:justify-self-end">
@@ -325,16 +304,14 @@ export const TreinaContas: React.FC = () => (
       </div>
     </section>
 
-    {/* Outros pontos */}
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10" id="mais-recursos">
-        {EXTRAS.map((e) => (
-          <div key={e.title}>
-            <e.icon className="w-8 h-8 text-green-400 mb-4" />
-            <h3 className="text-xl font-extrabold mb-2">{e.title}</h3>
-            <p className="text-slate-400 leading-relaxed">{e.text}</p>
-          </div>
-        ))}
+    {/* Para quem é */}
+    <section className="pb-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Para quem é</h2>
+        <p className="text-xl text-slate-300 leading-relaxed">
+          Donos e gestores de MEI, micro e pequenas empresas que querem enxergar ganhos e gastos com clareza,
+          separar empresa e pessoal e entregar ao contador um mês fechado e exportado, sem planilha confusa.
+        </p>
       </div>
     </section>
 
@@ -462,9 +439,10 @@ export const TreinaContas: React.FC = () => (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-green-700 rounded-[2rem] p-8 md:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div>
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-3">Quer ver com as suas contas?</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-3">Veja o TreinaContas funcionando</h2>
             <p className="text-green-50 text-lg">
-              Fale com a Treinatech pelo WhatsApp ou em <a href={MAIL_URL} className="font-bold underline">{EMAIL}</a>.
+              Com dados de demonstração. Escreva para <a href={MAIL_URL} className="font-bold underline whitespace-nowrap">{EMAIL}</a> e
+              peça uma demonstração. Resposta em até 2 dias úteis.
             </p>
           </div>
           <ContactButtons light />
