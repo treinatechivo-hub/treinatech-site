@@ -93,13 +93,13 @@ export const Hero: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest text-green-700 bg-green-100 rounded-full">
-              <span>✦</span> Consultoria + Capacitação em Dados
+              <span>✦</span> Treinamento + Consultoria em Dados
             </span>
             <h1 className="text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
               Dados, IA e automação para <span className="text-green-400 italic">decidir</span> melhor.
             </h1>
             <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-              Consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — e capacitação corporativa em Excel, Power BI, SQL e Claude para a sua equipe operar o que foi entregue.
+              Treinamento e consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — capacitação corporativa em Excel, Power BI, SQL e Claude para a sua equipe operar o que foi entregue.
             </p>
             <p className="text-base text-slate-400 mb-10 leading-relaxed">
               Com <span className="font-bold text-white">1.800+ profissionais capacitados</span> e projetos em cooperativas agroindustriais e empresas. Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT.

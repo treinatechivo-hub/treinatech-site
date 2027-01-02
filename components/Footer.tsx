@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-2">
             <Logo textColor="text-white" className="h-12 mb-8" />
             <p className="text-slate-400 max-w-sm mb-8 leading-relaxed">
-              Consultoria em dados, BI, IA e automação — e capacitação corporativa em Excel, Power BI, SQL e Claude.
+              Treinamento e consultoria em dados, BI, IA e automação — capacitação corporativa em Excel, Power BI, SQL e Claude.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors">
