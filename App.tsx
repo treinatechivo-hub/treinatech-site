@@ -58,11 +58,21 @@ const App: React.FC = () => {
     if (window.location.hash === '#demo') return 'demo';
     if (window.location.hash === '#forum') return 'forum';
     if (window.location.hash === '#cadastro') return 'cadastro';
+    if (window.location.hash.startsWith('#artigo-')) return 'article';
     return 'home';
   };
 
+  const getInitialArticleId = (): number => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#artigo-')) {
+      const id = Number(hash.replace('#artigo-', ''));
+      if (Number.isFinite(id) && id > 0) return id;
+    }
+    return 1;
+  };
+
   const [page, setPage] = useState<Page>(getInitialPage);
-  const [articleId, setArticleId] = useState<number>(1);
+  const [articleId, setArticleId] = useState<number>(getInitialArticleId);
 
   React.useEffect(() => {
     const handleHash = () => {
