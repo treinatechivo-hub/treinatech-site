@@ -99,7 +99,7 @@ export const Hero: React.FC = () => {
               Dados, IA e automação para <span className="text-green-400 italic">decidir</span> melhor.
             </h1>
             <p className="text-xl text-slate-300 mb-10 leading-relaxed">
-              Treinamento e consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — capacitação corporativa em Excel, Power BI, SQL e Claude para a sua equipe operar o que foi entregue.
+              Treinamento e consultoria em <span className="font-bold text-white">dados, BI, IA e automação</span> — a consultoria constrói, o treinamento forma sua equipe em Excel, Power BI, SQL e Claude para criar planilhas, relatórios e consultas e decidir com dados.
             </p>
             <p className="text-base text-slate-400 mb-10 leading-relaxed">
               Com <span className="font-bold text-white">1.800+ profissionais capacitados</span> e projetos em cooperativas agroindustriais e empresas. Certificações Microsoft PL-300, MOS Excel, AZ-900 e MCT.
