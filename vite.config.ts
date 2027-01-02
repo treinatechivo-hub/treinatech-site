@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
           input: {
             main: path.resolve(__dirname, 'index.html'),
             treinacontas: path.resolve(__dirname, 'treinacontas/index.html'),
+            blogMuseIa: path.resolve(__dirname, 'blog/muse-ia/index.html'),
           },
         },
       },

@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/blog/muse-ia", "destination": "/blog/muse-ia/index.html" },
     { "source": "/treinacontas", "destination": "/treinacontas/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
