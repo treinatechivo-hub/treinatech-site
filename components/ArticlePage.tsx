@@ -2465,6 +2465,174 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleId, onBack }) =
     );
   }
 
+
+  // Artigo 10 — Muse IA
+  if (articleId === 10) {
+    return (
+      <article className="min-h-screen bg-slate-50">
+        {/* Header */}
+        <div className="bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 pt-28 pb-16 px-4">
+          <div className="max-w-3xl mx-auto">
+            <button
+              onClick={onBack}
+              className="flex items-center gap-2 text-sky-400 hover:text-sky-300 text-sm font-bold mb-8 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Voltar ao Blog
+            </button>
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-sky-400 bg-sky-400/10 border border-sky-400/20 px-4 py-1.5 rounded-full mb-5">
+              IA &amp; Automação
+            </span>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-6">
+              Muse IA: conheça o agente pessoal da Meta que trabalha por você
+            </h1>
+            <div className="flex flex-wrap items-center gap-5 text-sm text-slate-400">
+              <span className="flex items-center gap-2">
+                <User className="w-4 h-4 text-sky-400" />
+                <span className="text-white font-semibold">Ivo Amarante Jr.</span> · Instrutor MCT
+              </span>
+              <span className="flex items-center gap-2">
+                <Calendar className="w-4 h-4" /> 02 jan 2027
+              </span>
+              <span className="flex items-center gap-2">
+                <Clock className="w-4 h-4" /> 7 min de leitura
+              </span>
+              <span className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4" /> Nível: Iniciante
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Capa */}
+        <div className="max-w-3xl mx-auto px-4 -mt-1">
+          <img
+            src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&q=85"
+            alt="Muse IA — agente pessoal da Meta"
+            className="w-full h-72 object-cover rounded-3xl shadow-2xl"
+          />
+        </div>
+
+        {/* Conteúdo */}
+        <div className="max-w-3xl mx-auto px-4 py-14">
+          <div className="flex flex-col lg:flex-row gap-12">
+            <div className="flex-1 prose-custom">
+
+              {/* Intro */}
+              <p className="text-lg text-slate-600 leading-relaxed mb-8 font-medium border-l-4 border-sky-500 pl-5 bg-sky-50 py-4 pr-4 rounded-r-2xl">
+                Você já imaginou ter um assistente que não apenas responde perguntas, mas executa tarefas por você — organiza seus e-mails, prepara documentos, acompanha prazos, pesquisa na internet e ainda lembra do que vocês conversaram meses atrás? É exatamente essa a proposta do <strong>Muse</strong>, o agente de inteligência artificial pessoal da Meta.
+              </p>
+
+              {/* O que é o Muse */}
+              <h2 id="o-que-e" className="text-2xl font-extrabold text-slate-900 mt-10 mb-4 scroll-mt-24">O que é o Muse?</h2>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                O Muse é um agente de IA pessoal: cada usuário tem o seu próprio agente, que roda em um computador dedicado e permanece com você entre uma conversa e outra. Diferente de um chatbot comum, que começa do zero a cada conversa, o Muse constrói memória sobre você — seus projetos, preferências, compromissos e a forma como você gosta de trabalhar — e usa esse contexto para ajudar de verdade no dia a dia.
+              </p>
+              <p className="text-slate-600 leading-relaxed mb-8">
+                Ele está disponível no Brasil e pode ser acessado pela web (muse.ai), nos aplicativos para celular (iOS e Android), no computador (Windows e Mac), como extensão do Chrome e até pelo WhatsApp. Ou seja: o mesmo assistente, com a mesma memória, em qualquer tela.
+              </p>
+
+              {/* Recursos */}
+              <h2 id="recursos" className="text-2xl font-extrabold text-slate-900 mt-10 mb-6 scroll-mt-24">Principais recursos e funcionalidades</h2>
+              <div className="space-y-4 mb-8">
+                {[
+                  { titulo: 'Computador próprio e execução de tarefas', desc: 'O Muse tem um ambiente de trabalho só dele, com arquivos, navegador e internet. Ele não só sugere — ele faz: cria e edita documentos, planilhas e apresentações, monta páginas e pequenos aplicativos, organiza pastas e prepara materiais prontos para você revisar.' },
+                  { titulo: 'Memória de longo prazo', desc: 'Ele lembra das suas preferências, dos seus projetos e das decisões já tomadas. Você não precisa reexplicar tudo a cada conversa — ele retoma de onde pararam.' },
+                  { titulo: 'Conexão com suas ferramentas', desc: 'Com a sua autorização, o Muse se conecta a serviços como Gmail, Google Drive, Google Agenda e outros, para buscar informações, resumir e-mails, encontrar arquivos e acompanhar compromissos — sempre dentro do que você permitiu.' },
+                  { titulo: 'Navegação na web', desc: 'Ele pesquisa na internet, compara opções, verifica preços e informações atualizadas e pode executar tarefas em sites, como preencher formulários e acompanhar pedidos — pedindo sua aprovação antes de qualquer ação importante.' },
+                  { titulo: 'Tarefas agendadas e lembretes', desc: 'Você pode pedir verificações recorrentes e lembretes — por exemplo, um resumo da caixa de entrada toda manhã, o acompanhamento de um prazo ou o monitoramento de uma informação que muda com o tempo.' },
+                  { titulo: 'Documentos, páginas e aplicativos', desc: 'Além de textos, o Muse constrói relatórios, planilhas, apresentações, páginas interativas e pequenos sistemas sob medida para a sua necessidade, que ficam guardados na sua biblioteca.' },
+                  { titulo: 'Voz e conversa natural', desc: 'Dá para conversar por voz, ditar mensagens e receber respostas em áudio — útil para quem está em deslocamento ou prefere falar a digitar.' },
+                  { titulo: 'Metas, ideias e feed personalizado', desc: 'O Muse acompanha seus objetivos de longo prazo, sugere ideias úteis a partir do seu contexto e prepara um feed de conteúdos feito para você.' },
+                  { titulo: 'Segurança e controle', desc: 'Senhas e dados sensíveis ficam em cofre seguro, fora das conversas. Ações consequentes — enviar mensagens em seu nome, gastar dinheiro, apagar arquivos — só acontecem com a sua aprovação explícita.' }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4 bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                    <CheckCircle className="w-5 h-5 text-sky-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-slate-900 mb-1">{item.titulo}</p>
+                      <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Na prática */}
+              <h2 id="na-pratica" className="text-2xl font-extrabold text-slate-900 mt-10 mb-4 scroll-mt-24">Como o Muse ajuda na prática?</h2>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                Na rotina de um profissional de dados e gestão, por exemplo, o Muse pode: resumir e priorizar os e-mails do dia; localizar aquele arquivo perdido no Drive; preparar a primeira versão de uma proposta comercial a partir de projetos anteriores; revisar textos de um site; acompanhar vencimentos e assinaturas; e transformar anotações soltas em um documento organizado.
+              </p>
+              <p className="text-slate-600 leading-relaxed mb-8">
+                O ponto central é a continuidade: como ele conhece seu contexto, cada tarefa fica mais rápida e mais precisa com o tempo — como um assistente que trabalha com você todos os dias.
+              </p>
+
+              {/* Diferenças */}
+              <h2 id="diferencas" className="text-2xl font-extrabold text-slate-900 mt-10 mb-4 scroll-mt-24">Muse, Claude e outras IAs: qual a diferença?</h2>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                Ferramentas como o Claude e o ChatGPT são excelentes para conversar, escrever, analisar e programar. O Muse vai um passo além na execução pessoal: ele é um agente com computador, memória e conexões, feito para acompanhar a sua vida e o seu trabalho de forma contínua, executando tarefas completas — não apenas respondendo perguntas.
+              </p>
+              <p className="text-slate-600 leading-relaxed mb-8">
+                Na prática, muitos profissionais usam mais de uma IA, cada uma no seu ponto forte. O importante é dominar o conceito: IA deixou de ser só uma janela de chat e passou a ser um parceiro de trabalho.
+              </p>
+
+              {/* Carreira */}
+              <h2 id="carreira" className="text-2xl font-extrabold text-slate-900 mt-10 mb-4 scroll-mt-24">Por que aprender IA agora?</h2>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                A inteligência artificial já faz parte da rotina de analistas, gestores e empreendedores. Quem aprende a usar essas ferramentas com método — sabendo o que pedir, como conferir o resultado e como integrar a IA aos processos da empresa — ganha tempo, qualidade e competitividade.
+              </p>
+              <p className="text-slate-600 leading-relaxed mb-8">
+                É por isso que a Treinatech inclui IA aplicada nos seus treinamentos e consultorias de dados, BI e automação: não como modismo, mas como ferramenta prática de trabalho, conectada a Excel, Power BI, SQL e aos processos reais da sua equipe.
+              </p>
+
+              {/* CTA */}
+              <div className="bg-gradient-to-r from-sky-600 to-sky-800 rounded-3xl p-8 text-white text-center">
+                <p className="text-lg font-extrabold mb-2">Quer aplicar IA de verdade na sua rotina ou na sua empresa?</p>
+                <p className="text-sky-100 text-sm mb-6">Conheça os treinamentos e a consultoria da Treinatech em dados, BI, IA e automação — e fale com a gente pelo WhatsApp ou pelo formulário de contato.</p>
+                <a
+                  href="#cursos"
+                  onClick={() => { const el = document.getElementById('cursos'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
+                  className="inline-block bg-white text-sky-700 font-extrabold px-8 py-3 rounded-2xl hover:bg-sky-50 transition-colors active:scale-95"
+                >
+                  Ver treinamentos →
+                </a>
+              </div>
+            </div>
+
+            {/* Sidebar */}
+            <aside className="lg:w-64 flex-shrink-0 space-y-6">
+              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm sticky top-24">
+                <p className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-4">Neste artigo</p>
+                <nav className="space-y-2">
+                  {[
+                    { label: 'O que é o Muse?', id: 'o-que-e' },
+                    { label: 'Principais recursos', id: 'recursos' },
+                    { label: 'Como ajuda na prática', id: 'na-pratica' },
+                    { label: 'Diferença para outras IAs', id: 'diferencas' },
+                    { label: 'Por que aprender IA agora', id: 'carreira' },
+                  ].map((item) => (
+                    <button key={item.id} onClick={() => { const el = document.getElementById(item.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="w-full text-left text-sm text-slate-500 hover:text-sky-600 cursor-pointer transition-colors py-1 border-b border-slate-50 last:border-0">
+                      {item.label}
+                    </button>
+                  ))}
+                </nav>
+              </div>
+              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+                <p className="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-4">Leia também</p>
+                <div className="space-y-4">
+                  {[
+                    { title: 'Claude AI: a IA que vai transformar a sua forma de trabalhar', id: 9 },
+                    { title: 'Carreira em dados: o que as empresas esperam de você', id: 6 },
+                    { title: 'Excel vs Power BI: Qual ferramenta usar?', id: 1 },
+                  ].map((rel) => (
+                    <p key={rel.id} onClick={() => { window.location.hash = `#artigo-${rel.id}`; window.scrollTo(0, 0); }} className="text-sm text-slate-700 hover:text-sky-600 cursor-pointer font-semibold leading-snug transition-colors">{rel.title} →</p>
+                  ))}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   // Artigos ainda não desenvolvidos
   return (
     <div className="min-h-screen bg-yellow-50 flex flex-col items-center justify-center px-4 text-center">

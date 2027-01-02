@@ -108,11 +108,21 @@ const POSTS: BlogPost[] = [
     date: '01 mai 2026',
     readTime: '8 min',
     image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80',
+  },
+  {
+    id: 10,
+    title: 'Muse IA: conheça o agente pessoal da Meta que trabalha por você',
+    excerpt: 'Descubra o que é o Muse, o agente de IA pessoal da Meta com computador próprio, memória e acesso às suas ferramentas — e como ele pode organizar sua rotina, seus dados e seu trabalho.',
+    category: 'IA & Automação',
+    categoryColor: 'bg-sky-100 text-sky-800',
+    date: '02 jan 2027',
+    readTime: '7 min',
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80',
     featured: true,
   },
 ];
 
-const CATEGORIES = ['Todos', 'IA & Claude', 'Excel & Power BI', 'Power BI', 'SQL', 'Carreira'];
+const CATEGORIES = ['Todos', 'IA & Claude', 'IA & Automação', 'Excel & Power BI', 'Power BI', 'SQL', 'Carreira'];
 
 interface BlogProps {
   onArticleOpen?: (id: number) => void;
