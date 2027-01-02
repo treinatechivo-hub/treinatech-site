@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Search, Tag, ArrowRight, Calendar, Clock, ChevronRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 
-const EMAILJS_SERVICE_ID = 'service_ah6lm8a';
+const EMAILJS_SERVICE_ID = 'service_s2uhenp';
 const EMAILJS_NEWSLETTER_TEMPLATE_ID = 'template_newsletter';
 const EMAILJS_PUBLIC_KEY = 'XeePO6lYgHbFUMjwf';
 
